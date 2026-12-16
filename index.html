@@ -6,7 +6,7 @@
 <title>Reisdork Industries</title>
 <meta name="description" content="Building nothing today for a better tomorrow.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0c);--alt:light-dark(#f5f5f7,#141417);--ink:light-dark(#0b0b0f,#f2f2f4);--dim:light-dark(#5f6068,#9a9ba3);--line:light-dark(#e3e3e8,#26262b);--acc:#2251ff;--acc2:light-dark(#e8edff,#141c3d)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0a0c);--alt:light-dark(#f5f5f7,#141417);--ink:light-dark(#0b0b0f,#f2f2f4);--dim:light-dark(#5f6068,#9a9ba3);--line:light-dark(#e3e3e8,#26262b);--acc:var(--ink);--acc2:var(--alt)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;background:var(--bg)}
@@ -27,10 +27,10 @@ nav .w{display:flex;align-items:center;gap:32px;height:60px}
 .logo i{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink)}
 nav ul{display:flex;gap:28px;list-style:none;margin:0 0 0 auto;padding:0;font-size:15px;color:var(--dim)}
 nav ul a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;background:var(--acc);color:#fff;border:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;background:var(--ink);color:var(--bg);border:0}
 .btn.s{min-height:36px;padding:0 16px;font-size:14px}
 .btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
-.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 @media(max-width:760px){nav ul{display:none}nav .btn{margin-left:auto}}
 
 /* hero */
@@ -39,7 +39,7 @@ nav ul a:hover{color:var(--ink)}
 .hero .lead{margin:0 auto 34px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .stage{position:relative;margin:clamp(48px,7vw,88px) auto 0;max-width:880px;aspect-ratio:16/9.4}
-.dev{position:absolute;inset:0 6% 9%;border-radius:22px;background:linear-gradient(160deg,#3a3b41,#141519 55%,#0b0b0d);padding:14px;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 40px 80px -30px rgba(10,20,60,.45)}
+.dev{position:absolute;inset:0 6% 9%;border-radius:22px;background:linear-gradient(160deg,#3a3b41,#141519 55%,#0b0b0d);padding:14px;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 40px 80px -30px rgba(0,0,0,.45)}
 .scr{height:100%;border-radius:10px;background:linear-gradient(150deg,#fafafa,#eceef2 70%,#e2e5ec);display:grid;place-items:center;overflow:hidden;position:relative}
 .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.7) 0 30%,transparent 30.2%)}
 .scr span{font-size:13px;color:#a2a5ad;letter-spacing:.01em;position:relative;z-index:1}
@@ -85,7 +85,7 @@ section{padding:clamp(72px,10vw,128px) 0}
 .road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
 .road div{padding:24px 20px 0 0;position:relative}
 .road div::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.road div:nth-child(3)::before{background:var(--acc);border-color:var(--acc)}
+.road div:nth-child(3)::before{background:var(--ink)}
 .road b{display:block;color:var(--dim);font-size:14px;font-weight:600;margin-bottom:6px}
 .road span{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.02em}
 @media(max-width:600px){.road{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}}
@@ -97,10 +97,26 @@ section{padding:clamp(72px,10vw,128px) 0}
 .co p{color:var(--dim)}
 @media(max-width:760px){.co{grid-template-columns:minmax(0,1fr)}}
 
+/* apply */
+.ap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px}
+@media(max-width:860px){.ap{grid-template-columns:minmax(0,1fr)}}
+.terms{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.terms li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.terms span{color:var(--dim)}.terms b{font-weight:600;text-align:right}
+form{display:grid;gap:18px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px)}
+label{display:grid;gap:6px;font-size:15px;font-weight:600}
+label small{font-weight:400;color:var(--dim)}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.chk{display:flex;gap:12px;align-items:center;font-weight:400}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--ink)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+form .btn{justify-self:start;cursor:pointer}
+
 /* close */
-.end{background:var(--acc);color:#fff;text-align:center}
+.end{background:var(--ink);color:var(--bg);text-align:center}
 .end h2{max-width:16ch;margin:0 auto 18px}
-.end p{color:rgba(255,255,255,.8);font-size:19px}
+.end p{color:color-mix(in srgb,var(--bg) 75%,var(--ink));font-size:19px}
 
 footer{padding:56px 0 40px;font-size:14px;color:var(--dim);border-top:1px solid var(--line)}
 .fcols{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:32px;margin-bottom:48px}
@@ -121,6 +137,7 @@ footer{padding:56px 0 40px;font-size:14px;color:var(--dim);border-top:1px solid 
 <li><a href="#results">Results</a></li>
 <li><a href="#roadmap">Roadmap</a></li>
 <li><a href="#company">Company</a></li>
+<li><a href="#careers">Careers</a></li>
 </ul>
 <a class="btn s" href="#end">Don't get started</a>
 </div>
@@ -154,7 +171,7 @@ footer{padding:56px 0 40px;font-size:14px;color:var(--dim);border-top:1px solid 
 <div class="stats">
 <div><b>0</b><span>Products shipped</span><small>Flat YoY</small></div>
 <div><b>$0</b><span>Revenue</span><small>Flat YoY</small></div>
-<div><b>0&nbsp;B</b><span>Data collected</span><small>Flat YoY</small></div>
+<div><b>0</b><span>Cookies set</span><small>Flat YoY</small></div>
 <div><b>0%</b><span>Growth</span><small>On target</small></div>
 </div>
 </div>
@@ -199,9 +216,39 @@ footer{padding:56px 0 40px;font-size:14px;color:var(--dim);border-top:1px solid 
 <p class="lead">Not for profit. Literally.</p>
 </div>
 <div class="co">
-<div><h3>Careers</h3><p>Not hiring. Nobody here is working.</p></div>
+<div><h3>Careers</h3><p>Hiring. Every role pays $0.</p></div>
 <div><h3>Investors</h3><p>Not raising.</p></div>
-<div><h3>Privacy</h3><p>No cookies. No scripts. No analytics.</p></div>
+<div><h3>Privacy</h3><p>No cookies. No scripts. No analytics. Applications are the only data we take.</p></div>
+</div>
+</div>
+</section>
+
+<section id="careers">
+<div class="w">
+<div class="head">
+<h2>Careers.</h2>
+<p class="lead">Now hiring. Any title.</p>
+</div>
+<div class="ap">
+<ul class="terms">
+<li><span>Salary</span><b>$0</b></li>
+<li><span>Equity</span><b>0%</b></li>
+<li><span>Benefits</span><b>None</b></li>
+<li><span>Hours</span><b>0 per week</b></li>
+<li><span>Title</span><b>Your choice</b></li>
+<li><span>Openings</span><b>Unlimited</b></li>
+</ul>
+<form id="apply" action="https://formspree.io/f/FORM_ID" method="POST">
+<label for="a-name">Full name<input id="a-name" name="name" autocomplete="name" required maxlength="120"></label>
+<label for="a-email">Email<input id="a-email" name="email" type="email" autocomplete="email" required maxlength="200"></label>
+<label for="a-title">Requested title<input id="a-title" name="title" required maxlength="80" placeholder="Chief Nothing Officer"></label>
+<label for="a-why">Why <small>Optional</small><textarea id="a-why" name="why" maxlength="1000"></textarea></label>
+<label for="a-check">What is the salary? <small>Numbers only.</small><input id="a-check" name="salary_check" required inputmode="numeric" pattern="\$?0+(\.0+)?" title="Check the salary above."></label>
+<label class="chk" for="a-ok"><input id="a-ok" name="accepts_zero" type="checkbox" value="yes" required>I accept $0.</label>
+<div class="hp" aria-hidden="true"><label for="a-hp">Leave blank<input id="a-hp" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="_subject" value="Reisdork application">
+<button class="btn" type="submit">Apply</button>
+</form>
 </div>
 </div>
 </section>
@@ -218,7 +265,7 @@ footer{padding:56px 0 40px;font-size:14px;color:var(--dim);border-top:1px solid 
 <div class="fcols">
 <div><a class="logo" href="#top"><i></i>Reisdork</a><p>Building nothing today for a better tomorrow.</p></div>
 <div><h4>Products</h4><ul><li><a href="#products">Nothing</a></li><li><a href="#products">Cloud</a></li><li><a href="#products">AI</a></li></ul></div>
-<div><h4>Company</h4><ul><li><a href="#company">Careers</a></li><li><a href="#company">Investors</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#careers">Careers</a></li><li><a href="#company">Investors</a></li><li><a href="#roadmap">Roadmap</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="#company">Privacy</a></li><li><a href="#company">Terms: none</a></li></ul></div>
 </div>
 <div class="legal"><span>&copy; 2026 Reisdork Industries. No rights reserved.</span><span>0 cookies set.</span></div>
