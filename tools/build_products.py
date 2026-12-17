@@ -12,15 +12,7 @@ def tgl(items): return '<div class="pnl"><h5>Preferences</h5>'+''.join(f'<div cl
 def tbl(head,rows): return '<table class="tbl"><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table>'
 CHART='<div class="chart"><svg viewBox="0 0 600 150" preserveAspectRatio="none"><path d="M0 140 L600 140" vector-effect="non-scaling-stroke"/><circle cx="600" cy="140" r="4"/></svg></div><div class="ax"><span>Nov 18</span><span>Dec 2</span><span>Dec 17</span></div>'
 def st(t,on=False): return f'<span class="st{"" if on else " idle"}">{t}</span>'
-def page(slug,name,tag,tabs,fill,teams,views,feats,specs,head2,sub2,desc):
-    t=tabs
-    side=(f'<b><span class="mark"></span>{name}</b>'
-      f'<a class="n1">{t[0]}</a><a>{fill[0]}</a><a class="n2">{t[1]}</a><a class="n3">{t[2]}</a><a class="n4">{t[3]}</a><a>{fill[1]}</a>'
-      f'<small>{teams[0]}</small>'+''.join(f'<a>{x}</a>' for x in teams[1:])+'<div class="me"><i></i><span>Account</span></div>')
-    vs=''.join(f'<div class="v v{i+1}">\n{v}\n</div>\n' for i,v in enumerate(views))
-    mock=(f'<div class="win" role="img" aria-label="{name} app interface">\n<div class="bar"><i></i><i></i><i></i><span>{name}</span></div>\n{CUR}\n'
-      f'<div class="mt">'+''.join(f'<span class="n{i+1}">{x}</span>' for i,x in enumerate(t))+'</div>\n'
-      f'<div class="app">\n<aside class="side">{side}</aside>\n<div class="main"><div class="views">\n{vs}</div></div>\n</div>\n</div>')
+def page(slug,name,tag,mock,feats,specs,head2,sub2,desc):
     nav=NAV.replace('href="#','href="index.html#'); foot=FOOT.replace('href="#','href="index.html#')
     fe=''.join(f'<div class="rv"><big>{a}</big><h3>{b}</h3><p>{c}</p></div>' for a,b,c in feats)
     sp=''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in specs)
@@ -31,7 +23,7 @@ def page(slug,name,tag,tabs,fill,teams,views,feats,specs,head2,sub2,desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{name}</title>
 <meta name="description" content="{tag}">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="products.css">
 </head>
 <body>
 
@@ -72,57 +64,96 @@ def page(slug,name,tag,tabs,fill,teams,views,feats,specs,head2,sub2,desc):
     open(f'{slug}.html','w').write(html)
     return desc
 
+CU='<div class="mc" aria-hidden="true">{extra}<svg viewBox="0 0 20 24"><path d="M2 2v18l5-5 3.5 7 3-1.5L10 13.5h7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><i></i></div>'
+def cur(extra=''): return CU.format(extra=extra)
 P=[]
 # ---------- DORK AI ----------
-P.append(page('ai','DORK AI','Intelligence, responsibly scaled.',['Chat','Models','Usage','Settings'],['History','Prompts'],['Workspaces','Strategy','Operations','Leadership'],[
- mh('New chat','DORK AI Large',SRCH('DORK AI'))+'<div class="chat"><div class="msgs"><div class="bu">Summarize our Q1 planning documents.</div><div class="ba"><i></i><p>I couldn&rsquo;t find any Q1 planning documents in your workspace.</p></div><div class="bu">Draft a roadmap for next quarter.</div><div class="ba"><i></i><div class="dots"><b></b><b></b><b></b></div></div></div><div><div class="chips"><span>Summarize</span><span>Draft</span><span>Analyze</span><span>Plan</span></div><div class="cmp" style="margin-top:10px">Ask DORK AI<b></b></div></div></div>',
- mh('Models','3 available')+'<div class="pnl">'+tbl(['Model','Context','Latency','Status'],[['DORK AI Large','128K','&mdash;',st('Available',1)],['DORK AI Medium','64K','&mdash;',st('Available',1)],['DORK AI Small','16K','&mdash;',st('Available',1)],['DORK AI Vision','32K','&mdash;',st('Preview')]])+'</div>',
- mh('Usage','December 2026')+kp([('Requests','0','No change'),('Tokens','0','No change'),('Spend','$0.00','No change'),('Errors','0','No change')])+'<div class="pnl"><h5>Requests <span>Last 30 days</span></h5>'+CHART+'</div>',
- mh('Settings','Workspace defaults')+'<div class="row"><div class="pnl"><h5>Data</h5><div class="tg">Train on your data<u class=off></u></div><div class="tg">Save chat history<u class=off></u></div><div class="tg">Web access<u class=off></u></div><div class="tg">Safety filters<u></u></div></div><div class="pnl"><h5>Default model</h5><div class="tg">DORK AI Large<u></u></div><div class="tg">DORK AI Medium<u class=off></u></div><div class="tg">DORK AI Small<u class=off></u></div></div></div>'],
+ai=f'''<div class="m ai" role="img" aria-label="DORK AI interface">
+<div class="atop"><b><span class="mark"></span>DORK AI</b><span class="mdl">DORK AI Large</span><i class="av"></i></div>
+<div class="s1"><div class="orb"><i></i><i></i><i></i><b></b></div><h6>How can I help?</h6><div class="chp"><span>Summarize my week</span><span>Draft a roadmap</span><span>Analyze Q4</span></div></div>
+<div class="s2"><div class="ub">Draft a roadmap for next quarter.</div>
+<div class="rs"><i></i><div><h6>Roadmap: next quarter</h6>
+<p class="ln"><span>Jan</span><span>Strategic alignment</span><span>Strategy</span></p>
+<p class="ln"><span>Feb</span><span>Stakeholder review</span><span>Leadership</span></p>
+<p class="ln"><span>Mar</span><span>Operational continuity</span><span>Operations</span></p>
+<p class="ln"><span>Ongoing</span><span>Sustained execution</span><span>All teams</span></p>
+<div class="ft"><span>Generated in 0.4s</span><span>0 sources</span><span>Copy</span><span>Regenerate</span></div></div></div></div>
+<div class="aicmp"><span class="phd">Ask DORK AI</span><span class="ty">Draft a roadmap for next quarter.</span><b></b></div>
+{cur()}
+</div>'''
+P.append(page('ai','DORK AI','Intelligence, responsibly scaled.',ai,
  [('0','Prompts stored.','Your conversations stay yours.'),('0','Training runs on your data.','Off by default. Off for good.'),('$0','Per token.','Every model. Every tier.')],
  [('Models','Large, Medium, Small, Vision'),('Context window','Up to 128K tokens'),('Price','$0'),('Data retention','None'),('Training on customer data','Never'),('Platforms','Web, desktop, API')],
  'Ask anything.','Answers grounded in your workspace.',
- 'The DORK AI product page from Reisdork Industries, with a non-functional mock of an AI chat assistant where an animated cursor clicks through Chat, Models, Usage and Settings views.'))
+ 'The DORK AI product page from Reisdork Industries, with an animated, non-functional dark chat interface: a cursor picks a suggestion, the prompt types itself and a roadmap answer streams in.'))
 # ---------- DORK Cloud ----------
-P.append(page('cloud','DORK Cloud','Enterprise-grade storage, reimagined.',['Files','Backups','Storage','Security'],['Shared','Trash'],['Locations','Documents','Projects','Archive'],[
- mh('All files','4 folders',SRCH('DORK Cloud'))+'<p class="crumb">DORK Cloud &rsaquo; All files</p><div class="fg">'+''.join(f'<div class="fo"><i></i><b>{n}</b><small>0 items</small></div>' for n in ['Documents','Projects','Archive','Shared'])+'</div><div class="drop"><i></i><b>Drop files to upload</b><span>Up to 2 TB per file</span></div>',
- mh('Backups','Automatic')+'<div class="pnl">'+tbl(['Backup','Frequency','Last run','Status'],[['Workspace','Daily','&mdash;',st('Scheduled',1)],['Documents','Hourly','&mdash;',st('Scheduled',1)],['Projects','Weekly','&mdash;',st('Scheduled',1)],['Archive','Monthly','&mdash;',st('Paused')]])+'</div>',
- mh('Storage','2 TB plan')+'<div class="stg"><div class="ring"><div><b>0 B</b><span>of 2 TB used</span></div></div><div class="brs">'+''.join(f'<div><span>{n}</span><u></u><em>0 B</em></div>' for n in ['Documents','Photos','Projects','Backups','Other'])+'</div></div>',
- mh('Security','All protections on')+'<div class="row"><div class="pnl"><h5>Protection</h5><div class="tg">End-to-end encryption<u></u></div><div class="tg">Two-factor authentication<u></u></div><div class="tg">Public link sharing<u class=off></u></div><div class="tg">Third-party access<u class=off></u></div></div><div class="pnl"><h5>Access log <span>Last 30 days</span></h5><div class="emp"><i></i><b>No access events.</b><span>Activity will appear here.</span></div></div></div>'],
+doc='<div class="doc"><i></i><span>Q1-plan.pdf</span></div>'
+cl=f'''<div class="m cl2" role="img" aria-label="DORK Cloud interface">
+<div class="tb"><i></i><i></i><i></i><span class="bcr">DORK Cloud &rsaquo; <b>All files</b></span><span class="sr">Search</span><span class="up">Upload</span></div>
+<div class="bd"><h6>Folders</h6><div class="fds">
+<div class="fld"><i></i><b>Documents</b><small>0 items</small></div><div class="fld"><i></i><b>Projects</b><small>0 items</small></div><div class="fld"><i></i><b>Archive</b><small>0 items</small></div></div>
+<div class="ls"><h6>Recent</h6><div class="lh"><span>Name</span><span>Modified</span><span>Size</span></div><p class="le">No recent files.</p></div></div>
+<div class="sd"><h6>Storage</h6><div class="rg"><div><b>0 B</b><span>of 2 TB</span></div></div>
+<p class="kv"><span>Encryption</span><b>On</b></p><p class="kv"><span>Backups</span><b>Daily</b></p><p class="kv"><span>Shared links</span><b>0</b></p><p class="kv"><span>Region</span><b>Multi</b></p></div>
+<div class="doc d0"><i></i><span>Q1-plan.pdf</span></div>
+<div class="tst"><div><span>Uploading Q1-plan.pdf</span><span>Upload complete</span></div><u></u></div>
+{cur(doc)}
+</div>'''
+P.append(page('cloud','DORK Cloud','Enterprise-grade storage, reimagined.',cl,
  [('0&nbsp;B','Customer data stored.','The most secure data is no data.'),('2&nbsp;TB','Capacity.','Plenty of room.'),('100%','Encrypted.','At rest and in transit.')],
  [('Capacity','2 TB'),('Encryption','AES-256, end to end'),('Price','$0'),('Data stored','0 B'),('Redundancy','Multi-region'),('Platforms','Web, desktop, mobile')],
- 'Everything in its place.','Files, backups and security in one view.',
- 'The DORK Cloud product page from Reisdork Industries, with a non-functional mock of a cloud storage app where an animated cursor clicks through Files, Backups, Storage and Security views.'))
+ 'Drag. Drop. Done.','Uploads that just work.',
+ 'The DORK Cloud product page from Reisdork Industries, with an animated, non-functional file browser: a cursor drags a PDF into a folder, an upload toast fills and completes, and storage stays at 0 B.'))
 # ---------- DORK Feed ----------
-post=lambda w,t,body,img='':f'<div class="post"><div class="who"><i></i><div><b>{w}</b><small>{t}</small></div></div><p>{body}</p>{img}<div class="act"><span>0 likes</span><span>0 replies</span><span>Share</span></div></div>'
-P.append(page('feed','DORK Feed','A calmer way to stay informed.',['Home','Following','Saved','Settings'],['Explore','Lists'],['Topics','Technology','Business','Design'],[
- mh('Home','Following',SRCH('DORK Feed'))+'<div class="fc">'+post('DORK Feed','Today','Welcome to DORK Feed.','<div class="pim"></div>')+post('Operations','Yesterday','Weekly status: no updates.')+'<div class="end"><b>You&rsquo;re all caught up.</b>Check back tomorrow.</div></div>',
- mh('Following','4 accounts')+'<div class="pnl fl2">'+''.join(f'<div class="it"><span class="who"><i></i></span><div><b>{n}</b><small>{d}</small></div><span class="btn2 on">Following</span></div>' for n,d in [('DORK Feed','Official account'),('Strategy','0 posts this week'),('Operations','1 post this week'),('Leadership','0 posts this week')])+'</div>',
- mh('Saved','0 posts')+'<div class="pnl"><div class="emp" style="padding:80px 8px"><i></i><b>No saved posts.</b><span>Posts you save will appear here.</span></div></div>',
- mh('Settings','Feed preferences')+'<div class="row"><div class="pnl"><h5>Experience</h5><div class="tg">Infinite scroll<u class=off></u></div><div class="tg">Autoplay video<u class=off></u></div><div class="tg">Recommended posts<u class=off></u></div><div class="tg">Chronological order<u></u></div></div><div class="pnl"><h5>Wellbeing</h5><div class="tg">Daily limit: 15 min<u></u></div><div class="tg">Notifications<u class=off></u></div><div class="tg">Read receipts<u class=off></u></div></div></div>'],
+po=lambda n,t,c:f'<div class="po"><div class="pw"><i></i><div>{n}<small>{t}</small></div></div><div class="im"></div><div class="ac"><span>Like</span><span>Reply</span><span>Share</span></div><p>{c}</p></div>'
+fd=f'''<div class="m fd2" role="img" aria-label="DORK Feed app on a phone">
+<div class="co c1"><span>Screen time today</span><b>15 min</b><u></u></div>
+<div class="co c2"><span>Notifications</span><b>0</b></div>
+<div class="co c3"><span>Recommended posts</span><b>Off</b></div>
+<div class="phn"><div class="scr"><div class="isl"></div><div class="sb"><span>9:00</span><span>100%</span></div>
+<div class="hd"><b>Feed</b><i></i></div>
+<div class="rl"><div class="stry"><span></span><span></span><span></span><span></span><span></span></div>
+{po('DORK Feed','Today','Welcome to DORK Feed.')}{po('Operations','Yesterday','Weekly status: on track.')}{po('Strategy','2 days ago','Planning continues.')}
+<div class="en"><i></i><b>You&rsquo;re all caught up.</b><span>You&rsquo;ve seen all new posts from the past 3 days.</span></div></div>
+<div class="sheet"><b>Daily limit reached</b><span>You&rsquo;ve used DORK Feed for 15 minutes today.</span><em>Done</em></div>
+<div class="rst"><b>See you tomorrow.</b><span>DORK Feed</span></div>
+</div></div>
+<div class="tch"></div>
+</div>'''
+P.append(page('feed','DORK Feed','A calmer way to stay informed.',fd,
  [('0','Recommended posts.','Only the people you follow.'),('15&nbsp;min','Daily limit.','On by default.'),('1','End of the feed.','Every day.')],
  [('Feed order','Chronological'),('Infinite scroll','Off'),('Price','$0'),('Ads','None'),('Data collected','None'),('Platforms','Web, mobile')],
  'A feed that ends.','Catch up, then get on with your day.',
- 'The DORK Feed product page from Reisdork Industries, with a non-functional mock of a social feed app where an animated cursor clicks through Home, Following, Saved and Settings views.'))
+ 'The DORK Feed product page from Reisdork Industries, with an animated phone mockup: a finger scrolls a social feed to an end card, a daily-limit sheet appears and is dismissed, and the screen rests.'))
 # ---------- DORK Premium ----------
-plan=lambda n,f,on=False:f'<div{" class=on" if on else ""}><b>{n}</b><big>$0<small> /mo</small></big><ul>'+''.join(f'<li>{x}</li>' for x in f)+'</ul>'+(f'<span class="btn2 on" style="justify-self:start">Current plan</span>' if on else '<span class="btn2" style="justify-self:start">Select</span>')+'</div>'
-P.append(page('premium','DORK Premium','The complete experience.',['Membership','Plans','Billing','Account'],['Benefits','Gifts'],['Support','Help center','Contact','Status'],[
- mh('Membership','Premium member')+'<div class="mrow"><div class="mcard"><b><span class="mark"></span>DORK</b><span>PREMIUM MEMBER</span></div>'+kp([('Plan','Premium','Active'),('Price','$0','Per month'),('Member since','Dec 2026','Founding'),('Renewal','Auto','Monthly')]).replace('class="kp"','class="kp" style="grid-template-columns:repeat(2,minmax(0,1fr))"')+'</div>',
- mh('Plans','Choose your plan')+'<div class="pl">'+plan('Basic',['DORK One','DORK Feed'])+plan('Plus',['Everything in Basic','DORK Cloud','DORK AI'])+plan('Premium',['Everything in Plus','DORK Spatial','Priority support'],True)+'</div>',
- mh('Billing','Payment history')+'<div class="row"><div class="pnl"><h5>Invoices</h5>'+tbl(['Date','Description','Amount'],[['Dec 1, 2026','DORK Premium','$0.00'],['Nov 1, 2026','DORK Premium','$0.00'],['Oct 1, 2026','DORK Premium','$0.00']])+'</div><div class="pnl"><h5>Payment method</h5><div class="emp"><i></i><b>None required.</b><span>Your plan is fully covered.</span></div></div></div>',
- mh('Account','Profile and privacy')+tgl([('Priority support',True),('Early access',True),('Marketing emails',False),('Usage analytics',False)])],
+pr=f'''<div class="m pr2" role="img" aria-label="DORK Premium checkout">
+<div class="shd"></div>
+<div class="cd2"><b><span class="mark"></span>DORK</b><i class="chip"></i><span class="num">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 0000</span><span class="nm">PREMIUM MEMBER</span><span class="vl">SINCE 2026</span></div>
+<div class="ck"><div class="p1"><h6>Checkout</h6>
+<div class="pit"><i></i><div><b>DORK Premium</b><small>Monthly plan</small></div><b>$0.00</b></div>
+<p class="rw"><span>Subtotal</span><span>$0.00</span></p><p class="rw"><span>Tax</span><span>$0.00</span></p><p class="rw tot"><span>Total</span><span>$0.00</span></p>
+<div class="pm"><i></i><span>DORK card</span><small>&bull;&bull;&bull;&bull; 0000</small></div>
+<div class="bt"><span>Confirm</span><i></i></div></div>
+<div class="p2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path d="M18 31l8 8 16-17"/></svg><b>You&rsquo;re all set.</b><span>Welcome to DORK Premium.</span><small>Amount charged: $0.00</small></div></div>
+{cur()}
+</div>'''
+P.append(page('premium','DORK Premium','The complete experience.',pr,
  [('$0','Per month.','Every feature included.'),('6','Products.','One membership.'),('0','Upsells.','You already have everything.')],
  [('Includes','DORK One, AI, Cloud, Feed, Spatial'),('Price','$0 per month'),('Contract','None'),('Payment method','Not required'),('Support','Priority'),('Cancellation','Anytime')],
  'Everything. Included.','One membership for the entire DORK lineup.',
- 'The DORK Premium product page from Reisdork Industries, with a non-functional mock of a membership and billing app where an animated cursor clicks through Membership, Plans, Billing and Account views.'))
+ 'The DORK Premium product page from Reisdork Industries, with an animated floating membership card beside a checkout panel: a cursor confirms a $0.00 total, a spinner runs and a success check draws.'))
 # ---------- DORK Spatial ----------
-P.append(page('spatial','DORK Spatial','The next dimension of presence.',['Spaces','Devices','Scenes','Settings'],['Library','People'],['Rooms','Studio','Office','Lounge'],[
- mh('Spaces','Studio',SRCH('DORK Spatial'))+'<div class="vp"><div class="sp"><div><i></i><i></i><i></i></div></div><em>Studio &middot; 0 participants</em></div>'+kp([('Participants','0','Live'),('Windows','3','Open'),('Frame rate','90 fps','Stable'),('Latency','12 ms','Stable')]),
- mh('Devices','Paired hardware')+'<div class="pnl">'+tbl(['Device','Type','Battery','Status'],[['DORK Spatial Headset','Headset','&mdash;',st('Not paired')],['Left controller','Controller','&mdash;',st('Not paired')],['Right controller','Controller','&mdash;',st('Not paired')],['Base station','Tracker','&mdash;',st('Ready',1)]])+'</div>',
- mh('Scenes','4 scenes')+'<div class="scn">'+''.join(f'<div><i></i><p><b>{n}</b><small>{d}</small></p></div>' for n,d in [('Studio','Default'),('Office','Focus'),('Lounge','Ambient'),('Gallery','Presentation')])+'</div>',
- mh('Settings','Device defaults')+'<div class="row"><div class="pnl"><h5>Experience</h5><div class="tg">Passthrough<u></u></div><div class="tg">Hand tracking<u></u></div><div class="tg">Spatial audio<u></u></div></div><div class="pnl"><h5>Privacy</h5><div class="tg">Eye tracking data<u class=off></u></div><div class="tg">Room scanning upload<u class=off></u></div><div class="tg">Usage analytics<u class=off></u></div></div></div>'],
+sp='''<div class="m sp2" role="img" aria-label="DORK Spatial view through a headset">
+<span class="lb">Studio</span>
+<div class="gw w1"><h6>Photos</h6><div class="ph4"><i></i><i></i><i></i><i></i></div></div>
+<div class="gw w2"><h6>DORK One</h6><div class="kp3"><div><small>Projects</small><b>0</b></div><div><small>Tasks</small><b>0</b></div><div><small>Alerts</small><b>0</b></div></div><div class="ln2"></div><small>Activity, last 30 days</small></div>
+<div class="gw w3"><h6>Weekly sync</h6><div class="cal2"><i></i><small>0 participants</small></div><div class="ctl"><span></span><span></span><span></span></div></div>
+<div class="dock"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="gz"></div>
+</div>'''
+P.append(page('spatial','DORK Spatial','The next dimension of presence.',sp,
  [('90&nbsp;fps','Frame rate.','Smooth by design.'),('12&nbsp;ms','Latency.','Presence, in real time.'),('0','Room scans uploaded.','Your space stays yours.')],
  [('Display','Dual micro-OLED'),('Refresh rate','90 Hz'),('Price','$0'),('Tracking','Inside-out, hands and eyes'),('Data uploaded','None'),('Platforms','DORK Spatial headset')],
- 'Step inside your work.','Spaces, scenes and devices, all in one place.',
- 'The DORK Spatial product page from Reisdork Industries, with a non-functional mock of a mixed-reality control app where an animated cursor clicks through Spaces, Devices, Scenes and Settings views.'))
+ 'Step inside your work.','Look. Pinch. Done.',
+ 'The DORK Spatial product page from Reisdork Industries, with an animated headset view: glass windows float in a room, a gaze ring moves between them and each one comes forward when selected.'))
 import json; json.dump(P,open('/tmp/descs.json','w'))
