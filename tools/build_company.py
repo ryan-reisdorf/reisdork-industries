@@ -23,9 +23,9 @@ def tiles(title, items):
 
 # ---------- Newsroom ----------
 NEWS = [
-    ('spatial-design', '2026-12-22', 'December 22, 2026', 'Product', 'A new design for DORK Spatial.',
-     ['Reisdork Industries today introduced a new design for DORK Spatial, built around a single material in four states: solid, liquid, ferrofluid and flow.',
-      'The updated DORK Spatial page is available now.'], 'spatial.html', 'DORK Spatial'),
+    ('spatial-design', '2026-12-22', 'December 22, 2026', 'Product', shell.alien('A new design for DORK Spatial.'),
+     [shell.alien('Reisdork Industries today introduced a new design for DORK Spatial, built around a single material in four states: solid, liquid, ferrofluid and flow.'),
+      shell.alien('The updated DORK Spatial page is available now.')], 'spatial.html', 'DORK Spatial'),
     ('lineup', '2026-12-17', 'December 17, 2026', 'Product', 'Introducing the complete DORK lineup.',
      ['Reisdork Industries today introduced DORK One, AI, Cloud, Feed, Premium and Spatial.',
       'Every product is priced at $0. None collects customer data.'], 'compare.html', 'Compare products'),

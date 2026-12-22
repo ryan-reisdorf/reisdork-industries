@@ -56,7 +56,8 @@ def wts(t):
     w = []
     for k in range(4):
         d = (p - k + 2) % 4 - 2                    # distance to state centre in [-2,2)
-        w.append(0.5 + 0.5 * math.cos(math.pi * min(abs(d) / 1.15, 1)) if abs(d) < 1.15 else 0.0)
+        x = min(abs(d) / 1.45, 1.0)
+        w.append((0.5 + 0.5 * math.cos(math.pi * x)) ** 1.5)       # wide, soft overlap between states
     s = sum(w)
     return [x / s for x in w]
 
@@ -68,7 +69,9 @@ def radius(theta, t, w):
             + 0.05 * np.sin(5 * theta + 3 * ph))
     ferro = 0.9 + 0.03 * np.sin(4 * theta - ph)
     liquid = 1 + 0.36 * np.clip(np.cos(theta - math.pi / 2), 0, 1) ** 9 + 0.06 * np.sin(2 * theta + ph)
-    return w[0] * solid + w[1] * lava + w[2] * ferro + w[3] * liquid
+    tr = 1 - max(w)                                                # 0 in a pure state, peaks mid-transition
+    ripple = tr * (0.05 * np.sin(5 * theta - 4 * ph) + 0.03 * np.sin(8 * theta + 6 * ph))
+    return w[0] * solid + w[1] * lava + w[2] * ferro + w[3] * liquid + ripple
 
 # ferrofluid surface spikes: directions on a sphere
 NS = 150
@@ -95,7 +98,9 @@ def cones(t, wf, ox, oy, bob, zb, nb, al):
     for k in np.nonzero(sd[:, 2] > -0.45)[0]:
         a = sd[k].astype(np.float64)
         rk = R0 * float(radius(np.array([th[k]]), t, WK)[0])
-        hk = rk * wf * (0.40 + 0.06 * math.sin(7 * k + ph))
+        g = min(max((wf - 0.35 * (a[1] + 1) / 2) / 0.65, 0.0), 1.0)    # spikes rise in a sweep from the top
+        g = g * g * (3 - 2 * g)
+        hk = rk * g * (0.40 + 0.06 * math.sin(7 * k + ph))
         if hk < 1.5:
             continue
         rbase = 0.22 * rk

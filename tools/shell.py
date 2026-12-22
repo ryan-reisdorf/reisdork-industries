@@ -134,6 +134,20 @@ def extras(slug):
 </section>'''
 
 
+# DORK Spatial is always shown in its own script (Unified Canadian Aboriginal Syllabics, in every system font set).
+GLYPHS = dict(zip('ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'ᐊᑲᒋᐅᓭᖸᘜᕠᐁᒐᖽᒪᓇᐆᑭᖅᕿᔑᑕᐱᐯᐎᕽᔦᘔᙀ'))
+
+
+def alien(s):
+    return ''.join(GLYPHS.get(c.upper(), c) for c in s)
+
+
+def alienize(html):
+    for k in ('The next dimension of presence.', 'DORK Spatial'):
+        html = html.replace(k, alien(k))
+    return re.sub(r'\bSpatial\b', alien('Spatial'), html)
+
+
 def page(slug, title, desc, main, css=(), body='', before='', base=False):
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -151,7 +165,7 @@ def page(slug, title, desc, main, css=(), body='', before='', base=False):
 </body>
 </html>
 '''
-    open(f'{slug}.html', 'w').write(html)
+    open(f'{slug}.html', 'w').write(alienize(html))
 
 
 def sync(slug, title, desc, css=(), blocks=None):
@@ -164,4 +178,4 @@ def sync(slug, title, desc, css=(), blocks=None):
     for pat, new in parts:
         s, n = re.subn(pat, lambda _: new, s, flags=re.S)
         assert n == 1, (f, pat, n)
-    open(f, 'w').write(s)
+    open(f, 'w').write(alienize(s))
