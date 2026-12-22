@@ -192,56 +192,9 @@
 /* ---------- DORK Spatial: ether ---------- */
 body.ether{--bg:#000;--tile:#0c0c0e;--ink:#f5f5f7;--dim:#8e8e93;--line:#232326;color-scheme:dark;background:#000;color:#f5f5f7}
 .ether .pb{background:#f5f5f7;color:#000}
-.eh{position:relative;height:min(94vh,920px);min-height:560px;overflow:hidden;background:#000;display:grid;place-items:center}
-.kal{position:absolute;inset:0;overflow:hidden}
-.kal .krg{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;animation:krot 90s linear infinite}
-.kal .sl{position:absolute;inset:0;clip-path:polygon(50% 50%,50% 0,79% 0);transform:rotate(var(--r)) scaleX(var(--m));overflow:hidden}
-.kal .im{position:absolute;inset:-30%;background:
- radial-gradient(ellipse 1.6% 0.6% at 47.3% 55.3%,rgba(255,255,255,0.44),transparent),
- radial-gradient(circle at 59.9% 53.8%,rgba(255,255,255,0.67) 0 0.33%,transparent 0.83%),
- radial-gradient(circle at 36.9% 56.7%,rgba(255,255,255,0.59) 0 0.55%,transparent 1.08%),
- radial-gradient(ellipse 1.6% 0.7% at 41.9% 45.7%,rgba(255,255,255,0.42),transparent),
- radial-gradient(circle at 53.4% 54.4%,rgba(255,255,255,0.83) 0 0.37%,transparent 0.97%),
- radial-gradient(circle at 44.3% 43.2%,rgba(200,200,200,0.37),transparent 2.2%),
- radial-gradient(circle at 36.2% 47.2%,rgba(160,160,160,0.30),transparent 1.8%),
- radial-gradient(circle at 50.9% 45.0%,rgba(255,255,255,0.70) 0 0.44%,transparent 0.93%),
- radial-gradient(circle at 46.2% 46.9%,rgba(200,200,200,0.44),transparent 2.1%),
- radial-gradient(circle at 54.9% 48.8%,rgba(160,160,160,0.32),transparent 2.2%),
- radial-gradient(circle at 51.4% 45.3%,rgba(255,255,255,0.61) 0 0.58%,transparent 0.82%),
- radial-gradient(circle at 49.1% 42.0%,rgba(120,120,120,0.39),transparent 2.8%),
- radial-gradient(circle at 40.7% 63.3%,rgba(120,120,120,0.26),transparent 2.7%),
- radial-gradient(circle at 55.0% 55.2%,rgba(160,160,160,0.34),transparent 2.3%),
- radial-gradient(ellipse 1.9% 0.6% at 60.9% 40.2%,rgba(255,255,255,0.44),transparent),
- radial-gradient(circle at 62.3% 39.1%,rgba(255,255,255,0.57) 0 0.39%,transparent 0.87%),
- radial-gradient(circle at 38.4% 51.1%,rgba(255,255,255,0.50) 0 0.47%,transparent 0.91%),
- radial-gradient(ellipse 2.3% 0.6% at 35.0% 43.4%,rgba(255,255,255,0.52),transparent),
- radial-gradient(ellipse 2.8% 0.7% at 64.8% 55.2%,rgba(255,255,255,0.45),transparent),
- radial-gradient(circle at 45.7% 53.2%,rgba(200,200,200,0.45),transparent 2.2%),
- radial-gradient(circle at 59.1% 57.5%,rgba(255,255,255,0.73) 0 0.51%,transparent 1.08%),
- radial-gradient(circle at 46.3% 46.8%,rgba(255,255,255,0.65) 0 0.55%,transparent 1.09%),
- radial-gradient(circle at 41.9% 43.9%,rgba(255,255,255,0.70) 0 0.69%,transparent 0.94%),
- radial-gradient(ellipse 2.6% 0.6% at 47.8% 55.4%,rgba(255,255,255,0.52),transparent),
- radial-gradient(ellipse 2.0% 0.7% at 43.4% 49.3%,rgba(255,255,255,0.58),transparent),
- radial-gradient(circle at 50.4% 42.1%,rgba(200,200,200,0.35),transparent 2.9%),
- repeating-linear-gradient(62deg,rgba(255,255,255,.06) 0 2px,transparent 2px 26px),
- #000;animation:kdrift 26s ease-in-out infinite alternate}
-.glow{position:absolute;left:50%;top:50%;width:min(80vmin,760px);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(0,0,0,.92) 0 28%,rgba(0,0,0,.55) 45%,transparent 68%)}
-.eh::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,transparent 45%,#000 92%);pointer-events:none}
-.bw{position:relative;z-index:2;width:min(58vmin,520px);animation:bfloat 11s ease-in-out infinite}
-.blob{display:block;width:100%;height:auto;overflow:visible}
-.blob.big{}
-.blob .spin{animation:bspin 40s linear infinite;transform-origin:0 0}
-.et{position:absolute;z-index:3;left:0;right:0;bottom:7%;text-align:center;padding:0 22px}
-.et h1{font-size:clamp(48px,8vw,96px);line-height:1;letter-spacing:-.04em;font-weight:600}
-.et p{font-size:clamp(19px,2.4vw,26px);color:#a1a1a6;margin-top:10px}
-.sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:12px}
-.sts>div{background:var(--tile);border-radius:28px;padding:28px 28px 32px;display:grid;gap:4px;justify-items:center;text-align:center}
-.sts .blob{width:72%;margin-bottom:12px}
-.sts h3{font-size:24px;font-weight:600;letter-spacing:-.015em}
-.sts p{color:var(--dim)}
-@media(max-width:900px){.sts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@keyframes krot{to{transform:rotate(360deg)}}
-@keyframes kdrift{0%{transform:rotate(0deg) scale(1)}50%{transform:rotate(70deg) scale(1.15)}100%{transform:rotate(140deg) scale(.95)}}
-@keyframes bfloat{50%{transform:translateY(-14px) rotate(4deg)}}
-@keyframes bspin{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.kal .krg,.kal .im,.bw,.blob .spin{animation:none}}
+.sv{position:relative;height:calc(100svh - 48px);min-height:420px;max-height:1000px;background:#000;overflow:hidden}
+.sv video,.sv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sv img{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-aspect-ratio:1/1){.sv{height:auto;min-height:0;aspect-ratio:4/5}}
+@media(prefers-reduced-motion:reduce){.sv video{display:none}.sv img{display:block}}
