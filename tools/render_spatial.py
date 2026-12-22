@@ -44,9 +44,9 @@ def kaleido(t):
         else:
             d2 = ((u - px) ** 2 + (v - py) ** 2) / ks[i] ** 2
         img += kb[i] * np.exp(-0.5 * d2)
-    img *= 0.6
+    img *= 0.42
     img *= np.clip(1.15 - dist / (0.62 * W), 0, 1) ** 1.4          # vignette
-    img *= np.clip((dist - R0 * 0.9) / (R0 * 1.1), 0.12, 1)        # calm zone behind blob
+    img *= np.clip((dist - R0 * 0.95) / (R0 * 1.4), 0.03, 1) ** 1.3        # calm zone behind blob
     return img
 
 # ---------- blob shape ----------
@@ -163,7 +163,7 @@ def shade(n, t, bg, dark):
     ndv = np.clip(n[2], 0, 1)
     ix = np.clip((CX + 0.27 * W + rx * W * 0.3).astype(np.int32), 0, W - 1)
     iy = np.clip((CY - 0.2 * H + ry * H * 0.55).astype(np.int32), 0, H - 1)
-    refl = env(rx, ry, rz) + 1.3 * bg[iy, ix]
+    refl = env(rx, ry, rz) + 1.9 * bg[iy, ix]
     f0 = 0.65 * (1 - dark) + 0.06 * dark
     fres = f0 + (1 - f0) * (1 - ndv) ** 5
     ldir = np.array([-0.5, -0.6, 0.62]); ldir /= np.linalg.norm(ldir)
@@ -171,6 +171,7 @@ def shade(n, t, bg, dark):
     diffuse = (0.10 * (1 - dark) + 0.012) * (0.2 + 0.8 * lam)
     col = diffuse * (1 - fres) + refl * fres * (1.0 - 0.5 * dark)
     col += (1.2 + 0.6 * dark) * (np.clip(rx * ldir[0] + ry * ldir[1] + rz * ldir[2], 0, 1) ** 160)
+    col += 0.6 * (1 - 0.65 * dark) * (1 - ndv) ** 6                          # white rim light separates the silhouette
     return col
 
 def frame(t):
