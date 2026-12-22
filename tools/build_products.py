@@ -142,18 +142,5 @@ P.append(page('premium','DORK Premium','The complete experience.',pr,
  [('Includes','DORK One, AI, Cloud, Feed, Spatial'),('Price','$0 per month'),('Contract','None'),('Payment method','Not required'),('Support','Priority'),('Cancellation','Anytime')],
  'Everything. Included.','One membership for the entire DORK lineup.',
  'The DORK Premium product page from Reisdork Industries, with an animated floating membership card beside a checkout panel: a cursor confirms a $0.00 total, a spinner runs and a success check draws.'))
-# ---------- DORK Spatial ----------
-sp='''<div class="m sp2" role="img" aria-label="DORK Spatial view through a headset">
-<span class="lb">Studio</span>
-<div class="gw w1"><h6>Photos</h6><div class="ph4"><i></i><i></i><i></i><i></i></div></div>
-<div class="gw w2"><h6>DORK One</h6><div class="kp3"><div><small>Projects</small><b>0</b></div><div><small>Tasks</small><b>0</b></div><div><small>Alerts</small><b>0</b></div></div><div class="ln2"></div><small>Activity, last 30 days</small></div>
-<div class="gw w3"><h6>Weekly sync</h6><div class="cal2"><i></i><small>0 participants</small></div><div class="ctl"><span></span><span></span><span></span></div></div>
-<div class="dock"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<div class="gz"></div>
-</div>'''
-P.append(page('spatial','DORK Spatial','The next dimension of presence.',sp,
- [('90&nbsp;fps','Frame rate.','Smooth by design.'),('12&nbsp;ms','Latency.','Presence, in real time.'),('0','Room scans uploaded.','Your space stays yours.')],
- [('Display','Dual micro-OLED'),('Refresh rate','90 Hz'),('Price','$0'),('Tracking','Inside-out, hands and eyes'),('Data uploaded','None'),('Platforms','DORK Spatial headset')],
- 'Step inside your work.','Look. Pinch. Done.',
- 'The DORK Spatial product page from Reisdork Industries, with an animated headset view: glass windows float in a room, a gaze ring moves between them and each one comes forward when selected.'))
+# DORK Spatial is built by tools/build_spatial.py
 import json; json.dump(P,open('/tmp/descs.json','w'))
