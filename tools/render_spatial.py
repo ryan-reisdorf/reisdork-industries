@@ -70,15 +70,8 @@ def radius(theta, t, w):
     liquid = 1 + 0.36 * np.clip(np.cos(theta - math.pi / 2), 0, 1) ** 9 + 0.06 * np.sin(2 * theta + ph)
     return w[0] * solid + w[1] * lava + w[2] * ferro + w[3] * liquid
 
-def spikes(theta, t, w):
-    """Length of rim spikes (fraction of R0) and their angular profile."""
-    ph = TAU * t / T
-    sp = 0.5 + 0.5 * np.cos(21 * (theta - ph / 21))
-    prof = sp ** 30
-    return w[2] ** 2 * 0.42 * prof, prof
-
 # ferrofluid surface spikes: directions on a sphere
-NS = 260
+NS = 150
 gi = np.arange(NS) + 0.5
 phi = np.arccos(1 - 2 * gi / NS)
 gth = math.pi * (1 + 5 ** 0.5) * gi
@@ -93,58 +86,116 @@ def env(rx, ry, rz):
     floor = np.where(ry > 0.2, 0.02, 0)
     return sky + key + strip + rim + floor - floor * 0
 
-def frame(t):
-    w = wts(t)
+def cones(t, wf, ox, oy, bob, zb, nb, al):
+    """Ferrofluid: ray-traced cones standing on the body (orthographic view down -z)."""
     ph = TAU * t / T
-    bob = 10 * math.sin(ph)
-    ddx, ddy = dx, dy - bob
-    d = np.hypot(ddx, ddy)
-    th = np.arctan2(ddy, ddx)
-    rb = R0 * radius(th, t, w)
-    ext, prof = spikes(th, t, w)
-    ext = ext * R0
-    rho = d / rb
-    inside = rho < 1.02
-    core = np.sqrt(np.clip(1 - rho ** 2, 0, 1))
-    hz = core * (1 + (rb / R0 - 1) * np.clip(rho, 0, 1) ** 2)        # no cusp at the centre
-    # rim spikes: cones standing out from the body edge
-    sl = np.clip((d - rb * 0.86) / np.maximum(ext + rb * 0.14, 1e-3), 0, 1)
-    spk = np.where(ext > 2.5, (1 - sl) * 0.42 * np.sqrt(np.clip(prof, 0, 1)) * (d > rb * 0.86), 0)
-    hz = np.maximum(hz, spk)
-    hgt = core
-    rr = rb + ext
-    # base sphere normal for spike lattice
-    nx, ny = ddx / R0, ddy / R0
-    nz = np.sqrt(np.clip(1 - nx ** 2 - ny ** 2, 0, 1))
-    if w[2] > 0.04:
-        c, s = math.cos(ph), math.sin(ph)
-        sd = SD @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], np.float32).T
-        m = inside & (nz > 0)
-        dots = (nx[m, None] * sd[:, 0] + ny[m, None] * sd[:, 1] + nz[m, None] * sd[:, 2])
-        bump = (np.clip((dots - 0.975) / 0.025, 0, 1) ** 1.6).sum(1)
-        hz[m] += w[2] ** 2 * 0.32 * bump * nz[m]
-    gy, gx = np.gradient(hz * R0)
-    n = np.stack([-gx, -gy, np.ones_like(gx)], 0)
-    n /= np.linalg.norm(n, axis=0, keepdims=True)
-    # reflection of view (0,0,1)
+    c, s = math.cos(ph), math.sin(ph)
+    sd = SD @ np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]], np.float32).T
+    th = np.arctan2(sd[:, 1], sd[:, 0])
+    for k in np.nonzero(sd[:, 2] > -0.45)[0]:
+        a = sd[k].astype(np.float64)
+        rk = R0 * float(radius(np.array([th[k]]), t, WK)[0])
+        hk = rk * wf * (0.40 + 0.06 * math.sin(7 * k + ph))
+        if hk < 1.5:
+            continue
+        rbase = 0.22 * rk
+        B = a * rk * 0.90
+        P = a * (rk + hk)
+        Lc = np.linalg.norm(P - B)
+        c2 = Lc ** 2 / (Lc ** 2 + rbase ** 2)                      # cos^2 of half-angle
+        x0 = int(max(0, math.floor(CX + min(B[0], P[0]) - rbase - ox - 2)))
+        x1 = int(min(W, math.ceil(CX + max(B[0], P[0]) + rbase - ox + 2)))
+        y0 = int(max(0, math.floor(CY + bob + min(B[1], P[1]) - rbase - oy - 2)))
+        y1 = int(min(H, math.ceil(CY + bob + max(B[1], P[1]) + rbase - oy + 2)))
+        if x0 >= x1 or y0 >= y1:
+            continue
+        X = xx[y0:y1, x0:x1] + ox - CX
+        Y = yy[y0:y1, x0:x1] + oy - CY - bob
+        vx, vy = X - P[0], Y - P[1]
+        da = vx * a[0] + vy * a[1]
+        qa = a[2] ** 2 - c2
+        qb = 2 * da * a[2]
+        qc = da ** 2 - c2 * (vx ** 2 + vy ** 2)
+        if abs(qa) < 1e-6:
+            qa = -1e-6
+        disc = qb ** 2 - 4 * qa * qc
+        ok = disc >= 0
+        sq = np.sqrt(np.where(ok, disc, 0))
+        best = np.full(X.shape, -np.inf, np.float32)
+        for u in ((-qb + sq) / (2 * qa), (-qb - sq) / (2 * qa)):
+            sproj = -(da + u * a[2])                                 # distance from apex along the axis
+            good = ok & (sproj >= 0) & (sproj <= Lc)
+            best = np.where(good & (u > best), u, best)
+        z = (P[2] + best).astype(np.float32)
+        zs = zb[y0:y1, x0:x1]
+        hc = np.isfinite(best)
+        if not hc.any():
+            continue
+        both = hc & np.isfinite(zs)
+        kf = 0.07 * rk                                               # fillet: smooth union with the body
+        hh = np.clip(0.5 + 0.5 * (z - np.where(both, zs, 0)) / kf, 0, 1)
+        with np.errstate(invalid='ignore'):
+            sm = zs + (z - zs) * hh + kf * hh * (1 - hh)
+        zs[:] = np.where(both, sm, np.where(hc, np.maximum(z, np.where(np.isfinite(zs), zs, -np.inf)), zs))
+        al[y0:y1, x0:x1][hc] = 1.0
+    # normals from the combined depth where it is continuous; analytic body normals elsewhere
+    fin = np.isfinite(zb)
+    zf = np.where(fin, zb, -1e6)
+    def onesided(ax):
+        f = np.roll(zf, -1, ax) - zf
+        b = zf - np.roll(zf, 1, ax)
+        return np.where(np.abs(f) < np.abs(b), f, b)                # edge-aware: never difference across a step
+    gx, gy = onesided(1), onesided(0)
+    okn = fin & (np.abs(gx) < 1e3) & (np.abs(gy) < 1e3)
+    ng = np.stack([-gx, -gy, np.ones_like(gx)], 0)
+    ng /= np.linalg.norm(ng, axis=0, keepdims=True)
+    nb[:] = np.where(okn, ng, nb)
+
+WK = None
+
+def shade(n, t, bg, dark):
     rx, ry, rz = 2 * n[2] * n[0], 2 * n[2] * n[1], 2 * n[2] * n[2] - 1
     ndv = np.clip(n[2], 0, 1)
-    dark = w[2]                                        # ferrofluid: black glass; others: liquid chrome
-    bg = kaleido(t)
     ix = np.clip((CX + 0.27 * W + rx * W * 0.3).astype(np.int32), 0, W - 1)
     iy = np.clip((CY - 0.2 * H + ry * H * 0.55).astype(np.int32), 0, H - 1)
     refl = env(rx, ry, rz) + 1.3 * bg[iy, ix]
-    f0 = 0.65 * (1 - dark) + 0.05 * dark
+    f0 = 0.65 * (1 - dark) + 0.06 * dark
     fres = f0 + (1 - f0) * (1 - ndv) ** 5
     ldir = np.array([-0.5, -0.6, 0.62]); ldir /= np.linalg.norm(ldir)
     lam = np.clip(n[0] * ldir[0] + n[1] * ldir[1] + n[2] * ldir[2], 0, 1)
-    diffuse = (0.10 * (1 - dark) + 0.015) * (0.2 + 0.8 * lam)
-    col = diffuse * (1 - fres) + refl * fres * (1.0 - 0.25 * dark)
-    col += 1.2 * (np.clip(rx * ldir[0] + ry * ldir[1] + rz * ldir[2], 0, 1) ** 160)
-    # anti-aliased edge
-    edge = np.clip(np.maximum((rb - d), np.where(ext > 2.5, (rb + ext * (1 - 0) - d) * 0 + (spk > 0.004) * 2 - 1, -9)) / 1.2 + 0.5, 0, 1)
-    out = bg * (1 - edge) + col * edge
-    return np.clip(out, 0, 1)
+    diffuse = (0.10 * (1 - dark) + 0.012) * (0.2 + 0.8 * lam)
+    col = diffuse * (1 - fres) + refl * fres * (1.0 - 0.5 * dark)
+    col += (1.2 + 0.6 * dark) * (np.clip(rx * ldir[0] + ry * ldir[1] + rz * ldir[2], 0, 1) ** 160)
+    return col
+
+def frame(t):
+    global WK
+    w = wts(t)
+    WK = w
+    ph = TAU * t / T
+    bob = 10 * math.sin(ph)
+    bg = kaleido(t)
+    wf = w[2] ** 1.5
+    offs = [(-0.25, -0.25), (0.25, -0.25), (-0.25, 0.25), (0.25, 0.25)] if wf > 0.01 else [(0.0, 0.0)]
+    out = np.zeros((H, W), np.float32)
+    for ox, oy in offs:
+        ddx, ddy = dx + ox, dy + oy - bob
+        d = np.hypot(ddx, ddy)
+        th = np.arctan2(ddy, ddx)
+        rb = R0 * radius(th, t, w)
+        rho = d / rb
+        core = np.sqrt(np.clip(1 - rho ** 2, 0, 1))
+        hz = core * (1 + (rb / R0 - 1) * np.clip(rho, 0, 1) ** 2) * R0     # no cusp at the centre
+        gy, gx = np.gradient(hz)
+        n = np.stack([-gx, -gy, np.ones_like(gx)], 0)
+        n /= np.linalg.norm(n, axis=0, keepdims=True)
+        al = np.clip((rb - d) / 1.2 + 0.5, 0, 1)
+        if wf > 0.01:
+            zb = np.where(d < rb, hz, -np.inf).astype(np.float32)
+            cones(t, wf, ox, oy, bob, zb, n, al)
+        col = shade(n, t, bg, w[2])
+        out += bg * (1 - al) + col * al
+    return np.clip(out / len(offs), 0, 1)
 
 def to8(img):
     g = np.clip(img, 0, 1) ** (1 / 2.2)
