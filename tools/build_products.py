@@ -1,38 +1,10 @@
-"""Generate DORK product pages (except one.html) from index.html's nav/footer.
-Run from repo root: python3 tools/build_products.py"""
-import re
-S=open('index.html').read()
-NAV=S[S.index('<nav'):S.index('</nav>')+6]
-FOOT=S[S.index('<footer>'):S.index('</footer>')+9]
-CUR='<div class="cur" aria-hidden="true"><svg viewBox="0 0 20 24" width="20" height="24"><path d="M2 2v18l5-5 3.5 7 3-1.5L10 13.5h7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><i></i></div>'
-SRCH=lambda n:f'<div class="srch">Search {n}<kbd>&#8984;K</kbd></div>'
-def mh(t,p,right=''): return f'<div class="mh"><div><h4>{t}</h4><p>{p}</p></div>{right}</div>'
-def kp(items): return '<div class="kp">'+''.join(f'<div><span>{a}</span><b>{b}</b><em>{c}</em></div>' for a,b,c in items)+'</div>'
-def tgl(items): return '<div class="pnl"><h5>Preferences</h5>'+''.join(f'<div class="tg">{a}<u{"" if on else " class=off"}></u></div>' for a,on in items)+'</div>'
-def tbl(head,rows): return '<table class="tbl"><thead><tr>'+''.join(f'<th>{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr>'+''.join(f'<td>{c}</td>' for c in r)+'</tr>' for r in rows)+'</tbody></table>'
-CHART='<div class="chart"><svg viewBox="0 0 600 150" preserveAspectRatio="none"><path d="M0 140 L600 140" vector-effect="non-scaling-stroke"/><circle cx="600" cy="140" r="4"/></svg></div><div class="ax"><span>Nov 18</span><span>Dec 2</span><span>Dec 17</span></div>'
-def st(t,on=False): return f'<span class="st{"" if on else " idle"}">{t}</span>'
-def page(slug,name,tag,mock,feats,specs,head2,sub2,desc):
-    nav=NAV.replace('href="#','href="index.html#'); foot=FOOT.replace('href="#','href="index.html#')
+"""Generate DORK product pages (except one.html and spatial.html).
+Run from repo root: python3 tools/build.py"""
+import shell
+def page(slug,name,tag,mock,feats,specs,head2,sub2):
     fe=''.join(f'<div class="rv"><big>{a}</big><h3>{b}</h3><p>{c}</p></div>' for a,b,c in feats)
     sp=''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in specs)
-    html=f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{name}</title>
-<meta name="description" content="{tag}">
-<link rel="stylesheet" href="style.css">\n<link rel="stylesheet" href="products.css">
-</head>
-<body>
-
-{nav}
-
-<div class="pn"><div class="w"><b>{name}</b><a class="pb" href="careers.html">Join the team</a></div></div>
-
-<main>
-<section class="ph1">
+    shell.page(slug,name,tag,f'''<section class="ph1">
 <h1 class="in">{name}.</h1>
 <p class="in d1">{tag}</p>
 </section>
@@ -41,32 +13,24 @@ def page(slug,name,tag,mock,feats,specs,head2,sub2,desc):
 {mock}
 </div>
 
-<section class="ph1" style="padding-top:120px">
-<h2 style="font-size:clamp(32px,4.5vw,48px);font-weight:600;letter-spacing:-.02em;line-height:1.1;margin:0">{head2}</h2>
+<section class="ph1 sub-head">
+<h2>{head2}</h2>
 <p>{sub2}</p>
 </section>
 
 <div class="feat">{fe}</div>
 
-<section class="spec">
+<section class="spec" id="specs">
 <div class="w rv">
 <h2>Tech specs.</h2>
 <dl>{sp}</dl>
 </div>
 </section>
-</main>
 
-{foot}
-
-</body>
-</html>
-'''
-    open(f'{slug}.html','w').write(html)
-    return desc
+{shell.extras(slug)}''',css=('products',),before=shell.bar(slug,name)+'\n\n')
 
 CU='<div class="mc" aria-hidden="true">{extra}<svg viewBox="0 0 20 24"><path d="M2 2v18l5-5 3.5 7 3-1.5L10 13.5h7z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg><i></i></div>'
 def cur(extra=''): return CU.format(extra=extra)
-P=[]
 # ---------- DORK AI ----------
 ai=f'''<div class="m ai" role="img" aria-label="DORK AI interface">
 <div class="atop"><b><span class="mark"></span>DORK AI</b><span class="mdl">DORK AI Large</span><i class="av"></i></div>
@@ -81,11 +45,10 @@ ai=f'''<div class="m ai" role="img" aria-label="DORK AI interface">
 <div class="aicmp"><span class="phd">Ask DORK AI</span><span class="ty">Draft a roadmap for next quarter.</span><b></b></div>
 {cur()}
 </div>'''
-P.append(page('ai','DORK AI','Intelligence, responsibly scaled.',ai,
+page('ai','DORK AI','Intelligence, responsibly scaled.',ai,
  [('0','Prompts stored.','Your conversations stay yours.'),('0','Training runs on your data.','Off by default. Off for good.'),('$0','Per token.','Every model. Every tier.')],
  [('Models','Large, Medium, Small, Vision'),('Context window','Up to 128K tokens'),('Price','$0'),('Data retention','None'),('Training on customer data','Never'),('Platforms','Web, desktop, API')],
- 'Ask anything.','Answers grounded in your workspace.',
- 'The DORK AI product page from Reisdork Industries, with an animated, non-functional dark chat interface: a cursor picks a suggestion, the prompt types itself and a roadmap answer streams in.'))
+ 'Ask anything.','Answers grounded in your workspace.')
 # ---------- DORK Cloud ----------
 doc='<div class="doc"><i></i><span>Q1-plan.pdf</span></div>'
 cl=f'''<div class="m cl2" role="img" aria-label="DORK Cloud interface">
@@ -99,11 +62,10 @@ cl=f'''<div class="m cl2" role="img" aria-label="DORK Cloud interface">
 <div class="tst"><div><span>Uploading Q1-plan.pdf</span><span>Upload complete</span></div><u></u></div>
 {cur(doc)}
 </div>'''
-P.append(page('cloud','DORK Cloud','Enterprise-grade storage, reimagined.',cl,
+page('cloud','DORK Cloud','Enterprise-grade storage, reimagined.',cl,
  [('0&nbsp;B','Customer data stored.','The most secure data is no data.'),('2&nbsp;TB','Capacity.','Plenty of room.'),('100%','Encrypted.','At rest and in transit.')],
  [('Capacity','2 TB'),('Encryption','AES-256, end to end'),('Price','$0'),('Data stored','0 B'),('Redundancy','Multi-region'),('Platforms','Web, desktop, mobile')],
- 'Drag. Drop. Done.','Uploads that just work.',
- 'The DORK Cloud product page from Reisdork Industries, with an animated, non-functional file browser: a cursor drags a PDF into a folder, an upload toast fills and completes, and storage stays at 0 B.'))
+ 'Drag. Drop. Done.','Uploads that just work.')
 # ---------- DORK Feed ----------
 po=lambda n,t,c:f'<div class="po"><div class="pw"><i></i><div>{n}<small>{t}</small></div></div><div class="im"></div><div class="ac"><span>Like</span><span>Reply</span><span>Share</span></div><p>{c}</p></div>'
 fd=f'''<div class="m fd2" role="img" aria-label="DORK Feed app on a phone">
@@ -120,11 +82,10 @@ fd=f'''<div class="m fd2" role="img" aria-label="DORK Feed app on a phone">
 </div></div>
 <div class="tch"></div>
 </div>'''
-P.append(page('feed','DORK Feed','A calmer way to stay informed.',fd,
+page('feed','DORK Feed','A calmer way to stay informed.',fd,
  [('0','Recommended posts.','Only the people you follow.'),('15&nbsp;min','Daily limit.','On by default.'),('1','End of the feed.','Every day.')],
  [('Feed order','Chronological'),('Infinite scroll','Off'),('Price','$0'),('Ads','None'),('Data collected','None'),('Platforms','Web, mobile')],
- 'A feed that ends.','Catch up, then get on with your day.',
- 'The DORK Feed product page from Reisdork Industries, with an animated phone mockup: a finger scrolls a social feed to an end card, a daily-limit sheet appears and is dismissed, and the screen rests.'))
+ 'A feed that ends.','Catch up, then get on with your day.')
 # ---------- DORK Premium ----------
 pr=f'''<div class="m pr2" role="img" aria-label="DORK Premium checkout">
 <div class="shd"></div>
@@ -137,10 +98,8 @@ pr=f'''<div class="m pr2" role="img" aria-label="DORK Premium checkout">
 <div class="p2"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27"/><path d="M18 31l8 8 16-17"/></svg><b>You&rsquo;re all set.</b><span>Welcome to DORK Premium.</span><small>Amount charged: $0.00</small></div></div>
 {cur()}
 </div>'''
-P.append(page('premium','DORK Premium','The complete experience.',pr,
- [('$0','Per month.','Every feature included.'),('6','Products.','One membership.'),('0','Upsells.','You already have everything.')],
+page('premium','DORK Premium','The complete experience.',pr,
+ [('$0','Per month.','Every feature included.'),('5','Products included.','One membership.'),('0','Upsells.','You already have everything.')],
  [('Includes','DORK One, AI, Cloud, Feed, Spatial'),('Price','$0 per month'),('Contract','None'),('Payment method','Not required'),('Support','Priority'),('Cancellation','Anytime')],
- 'Everything. Included.','One membership for the entire DORK lineup.',
- 'The DORK Premium product page from Reisdork Industries, with an animated floating membership card beside a checkout panel: a cursor confirms a $0.00 total, a spinner runs and a success check draws.'))
+ 'Everything. Included.','One membership for the entire DORK lineup.')
 # DORK Spatial is built by tools/build_spatial.py
-import json; json.dump(P,open('/tmp/descs.json','w'))
