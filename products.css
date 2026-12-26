@@ -99,7 +99,7 @@
 @keyframes cldn{0%,62%{opacity:0}63%,100%{opacity:1}}
 
 /* ---------- DORK Feed ---------- */
-.fd2{aspect-ratio:16/10;background:linear-gradient(160deg,#f5f5f7,#dedee3)}
+.fd2{--y1:70%;--y2:40%;--y3:86%;aspect-ratio:16/10;color:#1d1d1f;background:linear-gradient(160deg,#f5f5f7,#dedee3)}
 .fd2 .phn{position:absolute;left:50%;top:5%;height:90%;aspect-ratio:9/19.5;transform:translateX(-50%);border-radius:3.6em;padding:.7em;background:linear-gradient(160deg,#3a3b40,#111113);box-shadow:0 2em 3em -1.5em rgba(0,0,0,.5)}
 .fd2 .scr{height:100%;border-radius:3em;background:#fff;overflow:hidden;position:relative;font-size:.82em;color:#1d1d1f}
 .fd2 .isl{position:absolute;top:.8em;left:50%;width:30%;height:1.8em;transform:translateX(-50%);border-radius:1em;background:#000;z-index:4}
@@ -139,7 +139,7 @@
 .fd2 .co u::after{content:"";display:block;height:100%;width:100%;border-radius:.2em;background:#1d1d1f}
 .fd2 .c1{left:8%;top:26%}.fd2 .c2{right:9%;top:52%;animation-delay:-3s}.fd2 .c3{left:12%;top:62%;animation-delay:-5s}
 @keyframes fds{0%,10%{transform:translateY(0)}18%,26%{transform:translateY(-20em)}34%,42%{transform:translateY(-40em)}50%,96%{transform:translateY(-58em)}100%{transform:translateY(0)}}
-@keyframes fdt{0%,8%{opacity:0;left:50%;top:70%}9%{opacity:1;left:50%;top:70%}18%{opacity:1;left:50%;top:40%}19%,24%{opacity:0;left:50%;top:70%}25%{opacity:1;left:50%;top:70%}34%{opacity:1;left:50%;top:40%}35%,40%{opacity:0;left:50%;top:70%}41%{opacity:1;left:50%;top:70%}50%{opacity:1;left:50%;top:40%}51%,64%{opacity:0;left:50%;top:86%}65%,67%{opacity:1;left:50%;top:86%}68%,100%{opacity:0;left:50%;top:86%}}
+@keyframes fdt{0%,8%{opacity:0;left:50%;top:var(--y1)}9%{opacity:1;left:50%;top:var(--y1)}18%{opacity:1;left:50%;top:var(--y2)}19%,24%{opacity:0;left:50%;top:var(--y1)}25%{opacity:1;left:50%;top:var(--y1)}34%{opacity:1;left:50%;top:var(--y2)}35%,40%{opacity:0;left:50%;top:var(--y1)}41%{opacity:1;left:50%;top:var(--y1)}50%{opacity:1;left:50%;top:var(--y2)}51%,64%{opacity:0;left:50%;top:var(--y3)}65%,67%{opacity:1;left:50%;top:var(--y3)}68%,100%{opacity:0;left:50%;top:var(--y3)}}
 @keyframes fdsh{0%,54%{transform:translateY(105%)}58%,66%{transform:none}70%,100%{transform:translateY(105%)}}
 @keyframes fdrs{0%,68%{opacity:0}72%,92%{opacity:1}96%,100%{opacity:0}}
 
@@ -180,12 +180,67 @@
 @keyframes prc{0%,100%{transform:rotateY(-14deg) rotateX(8deg) translateY(0)}50%{transform:rotateY(8deg) rotateX(2deg) translateY(-.8em)}}
 @keyframes pr1{0%,44%{opacity:1}48%,94%{opacity:0}98%,100%{opacity:1}}
 @keyframes pr2{0%,47%{opacity:0;transform:scale(.96)}51%,92%{opacity:1;transform:none}96%,100%{opacity:0}}
-@keyframes prb1{0%,32%{opacity:1}33%,100%{opacity:0}}
+@keyframes prb1{0%,32%{opacity:1}33%,93%{opacity:0}94%,100%{opacity:1}}
 @keyframes prb2{0%,32%{opacity:0}33%,46%{opacity:1}47%,100%{opacity:0}}
 @keyframes prck{0%,52%{stroke-dashoffset:40}60%,100%{stroke-dashoffset:0}}
 @keyframes prm{0%{left:56%;top:96%}22%,34%{left:73%;top:82%}50%,100%{left:90%;top:94%}}
 @keyframes prr{0%,31.5%{opacity:0;transform:scale(.3)}32%{opacity:1;transform:scale(.3)}35%,100%{opacity:0;transform:scale(1.4)}}
 @keyframes spin{to{rotate:360deg}}
+
+/* ---------- Phones: portrait layouts, touch in place of the cursor ---------- */
+@media(max-width:600px){
+.m{font-size:3.4vw}
+.m .mc svg{display:none}
+.m .mc>i{background:rgba(120,120,120,.3)}
+
+.ai{aspect-ratio:auto;height:36em}
+.ai .atop{left:5%;right:5%;top:1.4em}
+.ai .s1{top:6.5em;gap:1.6em}
+.ai .orb{width:27cqw}
+.ai .s1 h6{font-size:2em}
+.ai .chp{flex-wrap:wrap;justify-content:center;padding:0 5%}
+.ai .s2{left:5%;right:5%;top:5.5em}
+.ai .rs{grid-template-columns:minmax(0,1fr)}
+.ai .ln{grid-template-columns:4em minmax(0,1fr) 5.6em;gap:.5em}
+.ai .aicmp{left:5%;right:5%;bottom:1.4em}
+.ai .mc{animation-name:aic-s}
+
+.cl2{aspect-ratio:auto;height:43em}
+.cl2 .tb{height:3.8em;padding:0 5%}
+.cl2 .tb i,.cl2 .tb .sr{display:none}
+.cl2 .tb .bcr{margin:0 auto 0 0}
+.cl2 .bd{left:5%;right:5%;top:5.2em;bottom:auto}
+.cl2 .fld{padding:.9em;height:8em}
+.cl2 .ls{margin-top:1.6em}
+.cl2 .le{padding:2.6em 0}
+.cl2 .sd{left:5%;right:5%;top:auto;bottom:1.4em;width:auto;border-left:0;border-top:1px solid #ececef;padding:1.2em 0 0;grid-template-columns:9em minmax(0,1fr);column-gap:1.8em;row-gap:0}
+.cl2 .sd h6{grid-column:1/-1}
+.cl2 .rg{grid-row:2/6;grid-column:1;align-self:center}
+.cl2 .kv{grid-column:2}
+.cl2 .d0{left:75.4%;top:25.7em}
+.cl2 .mc{animation-name:clc-s}
+
+.fd2{--y1:58%;--y2:33%;--y3:70%;aspect-ratio:auto;height:43em}
+.fd2 .phn{top:1.6em;height:32.6em}
+.fd2 .co{top:auto;bottom:1.4em;left:4%;width:29%;height:6em;padding:.8em .9em;border-radius:1em;align-content:space-between;animation:none}
+.fd2 .co span{font-size:.8em;line-height:1.25}
+.fd2 .co b{font-size:1.5em}
+.fd2 .co u{display:none}
+.fd2 .c2{left:35.5%;right:auto}
+.fd2 .c3{left:67%}
+
+.pr2{aspect-ratio:auto;height:43em}
+.pr2 .cd2{left:13%;top:1.8em;width:74%}
+.pr2 .shd{left:20%;top:14.4em;width:60%;height:1.6em}
+.pr2 .ck{left:5%;right:5%;top:auto;bottom:1.4em;width:auto;height:24.8em}
+.pr2 .cd2 .chip{top:4em;width:2.9em;height:2.2em}
+.pr2 .pm{display:none}
+.pr2 .ck h6{margin-bottom:.7em}
+.pr2 .mc{animation-name:prm-s}
+}
+@keyframes aic-s{0%,14%{left:71%;top:58%}24%,38%{left:87.5%;top:91%}100%{left:71%;top:58%}}
+@keyframes clc-s{0%,18%{left:83%;top:23.2em}34%,40%{left:50%;top:10.5em}55%,100%{left:83%;top:23.2em}}
+@keyframes prm-s{0%,100%{left:50%;top:38.1em}}
 
 @media(prefers-reduced-motion:reduce){.m *,.m *::before,.m *::after{animation:none!important}.ai .s2,.ai .ln,.ai .ft,.pr2 .p2,.fd2 .rst,.cl2 .tst,.fd2 .tch,.mc{opacity:0}}
 
