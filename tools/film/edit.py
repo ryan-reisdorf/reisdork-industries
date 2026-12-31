@@ -119,7 +119,7 @@ def encode(size, out, frames, crf, audio=None):
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{size[0]}x{size[1]}', '-r', str(FPS), '-i', '-']
     if audio:
         cmd += ['-i', audio, '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-shortest']
-    cmd += ['-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    cmd += ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,lutyuv=u=128:v=128', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
             '-c:v', 'libx264', '-preset', 'slower', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in frames:
@@ -145,7 +145,7 @@ if __name__ == '__main__':
         sys.exit()
     with Pool(4) as pool:
         if what == 'hero':
-            encode((1920, 1080), 'media/hero.mp4', pool.imap(hero_frame, range(288), 4), 25)
+            encode((1920, 1080), 'media/hero.mp4', pool.imap(hero_frame, range(288), 4), 20)
             Image.fromarray(hero_frame(0)).save('media/hero.jpg', quality=84, optimize=True, progressive=True)
         else:
             import score

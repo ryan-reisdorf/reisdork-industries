@@ -17,6 +17,12 @@ os.makedirs(out, exist_ok=True)
 scenes.reset(w, h, int(arg('--spp', '16')))
 T, up = scenes.SCENES[name]()
 S = scenes.S
+crop = arg('--crop', None)                             # left,right,top,bottom as fractions; the rest stays black
+if crop:
+    l, r, t, b = map(float, crop.split(','))
+    R = S.render
+    R.use_border, R.use_crop_to_border = True, False
+    R.border_min_x, R.border_max_x, R.border_min_y, R.border_max_y = l, r, 1 - b, 1 - t
 at = arg('--at', None)
 frames = [round(float(x) * scenes.FPS) for x in at.split(',')] if at else range(round(T * scenes.FPS))
 for f in frames:
