@@ -16,7 +16,7 @@ PRODUCTS = [
 ]
 COLUMNS = [
     ('Products', [(f'{s}.html', n) for s, n, _ in PRODUCTS] + [('compare.html', 'Compare products')]),
-    ('Company', [('about.html', 'About Reisdork'), ('newsroom.html', 'Newsroom'), ('investors.html', 'Investors'), ('impact.html', 'Impact')]),
+    ('Company', [('about.html', 'About Reisdork'), ('customers.html', 'Customers'), ('newsroom.html', 'Newsroom'), ('investors.html', 'Investors'), ('impact.html', 'Impact')]),
     ('Careers', [('careers.html', 'Working at Reisdork'), ('careers.html#apply', 'Apply')]),
     ('Support', [('support.html', 'Get support'), ('support.html#contact', 'Contact')]),
     ('Trust', [('security.html', 'Security'), ('privacy.html', 'Privacy'), ('terms.html', 'Terms'), ('accessibility.html', 'Accessibility')]),
