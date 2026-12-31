@@ -28,6 +28,8 @@ def interview(film, shot):
         im = Image.open(f)
         if film == 'c':
             a = np.asarray(im.convert('RGBA'), np.float32) / 255
+            a = a.copy(); a[..., 3] = np.asarray(im.getchannel('A').filter(ImageFilter.GaussianBlur(1)), np.float32) / 255   # calm the sampled edge
+            a[..., 3] = np.clip(a[..., 3] * 1.5 - .5, 0, 1)
             bg = Image.open(f'{k}-bg/{os.path.basename(f)}').convert('L').resize(im.size, Image.BICUBIC)
             bg = np.asarray(bg, np.float32) / 255
             yield a[..., 0] * a[..., 3] + bg * (1 - a[..., 3])
@@ -74,8 +76,8 @@ def cut(s):
         d.text((x0, 316), s['person'], 255, font('SemiBold', 44)); d.text((x0, 372), s['role'], 205, font('Regular', 25)); d.text((x0, 404), s['company'], 205, font('Regular', 25))
     nm = layer(name)
     ink = 1. if film != 'c' else .04
-    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24',
-        '-pix_fmt', 'yuv420p', '-tune', 'film', f'/tmp/story-{film}.mp4'], stdin=subprocess.PIPE)
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'slow', '-crf', '22',
+        '-pix_fmt', 'yuv420p', f'/tmp/story-{film}.mp4'], stdin=subprocess.PIPE)
     total, starts, cues = 0, [], []
     for n in range(1, 5):
         fr = shot(film, n); dur = len(voice[n - 1]) / SR
@@ -87,7 +89,7 @@ def cut(s):
                 a = nm * ease((i - 10) / 14) * .96; x = x * (1 - a) + ink * a
                 x = x * ease(i / 10)
             if n == 4: x = x * (1 - ease((i - len(fr) + 12) / 12))
-            x = x + rng.normal(0, .011, (H // 2, W // 2)).repeat(2, 0).repeat(2, 1)
+            x = x + rng.normal(0, .006, (H // 2, W // 2)).repeat(2, 0).repeat(2, 1)
             enc.stdin.write((np.clip(x, 0, 1) * 255).astype(np.uint8).tobytes())
             if n == 1 and i == 44: Image.fromarray((np.clip(x, 0, 1) * 255).astype(np.uint8)).save(f'media/story-{film}.jpg', quality=84, optimize=True, progressive=True)
         total += len(fr)

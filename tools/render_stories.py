@@ -110,7 +110,7 @@ def figure(kind, line=None, turn=0.):
         q = p.copy(); q[..., 0] = np.abs(q[..., 0]) / wide     # mouth line
         ear = ss(ell(q, (.076, .012, -.012), (.011, .02, .031)), ell(q, (.088, .007, -.008), (.009, .012, .02)), .006)
         d = su(d, ear, .006)
-        return su(d, cap(p, (0, .026, -.08), (0, .046, -.26), .05 * wide, .056 * wide), .03)
+        return su(d, cap(p, (0, .026, -.08), (0, .046, -.26 if kind == 'a' else -.2), .05 * wide, (.056 if kind == 'a' else .046) * wide), .03)
 
     def hair(p):
         x, y, z = p[..., 0], p[..., 1], p[..., 2]
@@ -395,6 +395,7 @@ def sea(size=220, choppy=1.1, scale=1., res=16, n=100):
     linear(o)
     o.data.materials.append(mat('water', .012, .06, bump=('noise', 1.6, .35)))
     o.data.shade_smooth()
+    o.location = (-1.5 * m.spatial_size, -.5 * m.spatial_size, 0)                   # tiles grow from one corner; centre them
     return o
 
 def ferry(p, rz, s=1.):
@@ -483,7 +484,7 @@ def build(film, shot, n):
             sky(.85, .4); sea(1000, scale=1.7, n=n)
             f = ferry((-14, 190, -.5), math.pi + .22)
             f.keyframe_insert('location', frame=0); f.location.x = -34 + 2; f.keyframe_insert('location', frame=n); linear(f)
-            sun((math.radians(64), 0, math.radians(150)), 1.6, .2)
+            sun((math.radians(64), 0, math.radians(150)), 1.6, .2).visible_glossy = False
             camera((0, 0, 9), (0, 2, 10), (0, 190, 22), lens=34, n=n)
 
 
