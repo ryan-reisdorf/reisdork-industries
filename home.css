@@ -79,16 +79,20 @@ main h2{margin:0}
 @keyframes rail{to{transform:translateX(-216vw)}}
 }}
 
-/* ---------- ticker ---------- */
-.tk{overflow:clip;padding:5vw 0 3vw}
-.tk div{display:flex;gap:5vw;width:max-content;animation:tick 60s linear infinite;font-size:15vw;line-height:1;font-weight:600;letter-spacing:-.06em}
+/* ---------- hall: the lineup passes behind the pillars ---------- */
+.hl{position:relative;overflow:clip;background:#000;color:#fff}
+.hl-i{position:relative;width:100%;aspect-ratio:2240/917;container-type:inline-size}
+.hl img{display:block;width:100%;height:100%;object-fit:cover}
+.tk{position:absolute;inset:0;overflow:clip;padding-top:4.5cqw;--g:#000;--n:transparent;-webkit-mask-image:linear-gradient(90deg,var(--g) 1.6%,var(--n) 1.6% 8.1%,var(--g) 8.1% 20.6%,var(--n) 20.6% 26.5%,var(--g) 26.5% 73.5%,var(--n) 73.5% 79.3%,var(--g) 79.3% 91.8%,var(--n) 91.8% 98.4%,var(--g) 98.4%);mask-image:linear-gradient(90deg,var(--g) 1.6%,var(--n) 1.6% 8.1%,var(--g) 8.1% 20.6%,var(--n) 20.6% 26.5%,var(--g) 26.5% 73.5%,var(--n) 73.5% 79.3%,var(--g) 79.3% 91.8%,var(--n) 91.8% 98.4%,var(--g) 98.4%)}
+.tk div{display:flex;gap:4cqw;width:max-content;animation:tick 70s linear infinite;font-size:14cqw;line-height:1.1;font-weight:600;letter-spacing:-.06em}
 .tk span{white-space:nowrap}
 .tk span:nth-child(even){font-weight:200}
-@keyframes tick{to{transform:translateX(calc(-50% - 2.5vw))}}
+@keyframes tick{to{transform:translateX(calc(-50% - 2cqw))}}
 
 /* ---------- why: figures off the grid ---------- */
-.wy{padding:8vw 0 0}
-.wy h2{padding:0 2.6vw 5vw;font-size:clamp(40px,7.4vw,120px);line-height:.9;letter-spacing:-.055em;font-weight:600}
+.wy-h{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;padding:0 9vw 5vw 2.6vw}
+.wy-h img{position:relative;flex:none;width:29vw;height:auto;margin-top:-7vw;margin-bottom:-9vw;z-index:1}
+.wy h2{font-size:clamp(40px,7.4vw,120px);line-height:.9;letter-spacing:-.055em;font-weight:600}
 .wy article{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;border-top:1px solid var(--line);padding:3.4vw 2.6vw 3vw;transition:color .3s;isolation:isolate}
 .wy article::before{content:"";position:absolute;inset:-1px 0 0;z-index:-1;background:var(--ink);transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .wy big{grid-area:1/1/2/8;font-size:25vw;line-height:.72;letter-spacing:-.075em;font-weight:600;margin-left:-.04em;padding-bottom:.02em;transition:translate .6s cubic-bezier(.2,.7,.2,1)}
@@ -161,9 +165,10 @@ main h2{margin:0}
 .r-p .r-v{left:-10vw;bottom:70px}.r-p .cd{width:88vw;border-radius:18px}
 .r-p .cd b{font-size:20px}.r-p .cd>span{font-size:12px}.r-p .cd i{width:40px;height:30px}
 .r-s .r-v{right:-52vw;top:66%}.r-s .ferro{width:150vw}
-.wy{padding-top:56px}
-.wy h2,.nw .w{padding-inline:22px}
-.wy h2{padding-bottom:36px}
+.hl-i{width:215vw;margin-left:-57.5vw}
+.wy-h{flex-direction:column-reverse;align-items:flex-start;gap:0;padding:0 22px 44px}
+.wy-h img{width:58vw;margin:-10vw 0 40px;align-self:flex-end}
+.nw .w{padding-inline:22px}
 .wy article,.wy article:nth-of-type(even){display:flex;flex-direction:column;align-items:flex-start;gap:26px;padding:34px 22px 28px}
 .wy article:nth-of-type(even){align-items:flex-end;text-align:right}
 .wy big{font-size:46vw}
@@ -178,7 +183,7 @@ main h2{margin:0}
 .ms-r{width:82vw}
 .ms-r i{border-width:9vw}
 }
-@media print{.rail,.ax-l,.ms,.hx-m,.hx video{display:none}.hx,.ax{background:none;color:#000;min-height:0;height:auto}}
+@media print{.rail,.ax-l,.ms,.hl,.hx-m,.hx video{display:none}.hx,.ax{background:none;color:#000;min-height:0;height:auto}}
 
 /* ---------- product interfaces ---------- */
 /* DORK Feed phone */
