@@ -185,7 +185,7 @@ def build():
         ('Changes', ['Updates are posted on this page with a new effective date.'])])
     legal('terms', 'Terms of Use', 'Terms for using this site.', [
         ('Use of this site', ['By using this site, you agree to these terms.', 'Do not submit unlawful content, impersonate others or interfere with the operation of the site.']),
-        ('Products', ['Product interfaces shown are illustrations. Features, specifications and availability are subject to change. Descriptions on this site are not an offer or a warranty.']),
+        ('Products', ['Product interfaces shown are illustrations. Features, specifications and availability are subject to change. Descriptions on this site are not an offer or a warranty.', 'Customer stories are illustrative. People, companies and results shown are fictional.']),
         ('Applications', ['Submitting an application does not create an employment relationship. Base compensation is $0.']),
         ('Investors', ['Content on this site is not an offer to sell, or a solicitation to buy, any security.']),
         ('Content', ['Reisdork Industries names, designs and text belong to Reisdork Industries. Third-party material belongs to its owners.']),
