@@ -15,7 +15,7 @@ PRODUCTS = [
     ('spatial', 'DORK Spatial', 'The next dimension of presence.'),
 ]
 COLUMNS = [
-    ('Products', [(f'{s}.html', n) for s, n, _ in PRODUCTS] + [('compare.html', 'Compare products')]),
+    ('Products', [(f'{s}.html', n) for s, n, _ in PRODUCTS] + [('compare.html', 'Compare products'), ('film.html', 'Launch film')]),
     ('Company', [('about.html', 'About Reisdork'), ('newsroom.html', 'Newsroom'), ('investors.html', 'Investors'), ('impact.html', 'Impact')]),
     ('Careers', [('careers.html', 'Working at Reisdork'), ('careers.html#apply', 'Apply')]),
     ('Support', [('support.html', 'Get support'), ('support.html#contact', 'Contact')]),
