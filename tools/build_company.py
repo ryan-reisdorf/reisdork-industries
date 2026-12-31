@@ -74,7 +74,8 @@ def news_strip():
     return f'<section class="nw">\n<div class="w"><div class="nw-h"><h2>Latest news.</h2><a class="lk" href="newsroom.html">Newsroom</a></div>\n<div class="nw-g">\n{items}</div></div>\n</section>'
 
 
-def build():
+def build(report=''):
+    """report: annual report feature for the Investors page."""
     shell.page('about', 'About Reisdork', 'Building nothing today for a better tomorrow.',
         hero('Building nothing today for a better tomorrow.', 'About Reisdork Industries')
         + '<section class="state"><div class="w rv"><small>Our mission</small><h2>Be happier. Do nothing.</h2></div></section>\n'
@@ -93,7 +94,7 @@ def build():
         + '<section class="state"><div class="w"><small>Media inquiries</small><h2><a class="lk" href="support.html#contact">Contact us</a></h2></div></section>')
 
     shell.page('investors', 'Investors', 'Consistent results. Long-term focus.',
-        hero('Investors.', 'Consistent results. Long-term focus.')
+        hero('Investors.', 'Consistent results. Long-term focus.') + report
         + cards([('$0', 'Revenue.', 'Fiscal year 2026.'), ('0%', 'Growth.', 'In line with guidance.'), ('$0', 'Debt.', 'A resilient balance sheet.')])
         + '<section class="perf" id="performance">\n<div class="w">\n<h2>Performance.</h2>\n<div class="perf-g">\n'
         + quarterly('Revenue', 'line', 'Line chart. Revenue was $0 in each quarter of fiscal year 2026.')
@@ -119,7 +120,7 @@ def build():
         + shell.faq([('Is Reisdork Industries publicly traded?', 'No. Reisdork Industries is privately held.'),
                      ('Can I invest?', 'Reisdork Industries does not offer securities or accept investment.'),
                      ('When are results reported?', 'Annually.')], 'Investor questions.')
-        + '\n<section class="state"><div class="w"><small>Investor relations</small><h2><a class="lk" href="support.html#contact">Contact us</a></h2></div></section>')
+        + '\n<section class="state"><div class="w"><small>Investor relations</small><h2><a class="lk" href="support.html#contact">Contact us</a></h2></div></section>', css=('report',))
 
     shell.page('impact', 'Impact', 'A lighter footprint, by design.',
         hero('Impact.', 'A lighter footprint, by design.')
