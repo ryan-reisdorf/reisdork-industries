@@ -5,7 +5,7 @@ import shell, build_company, build_products, build_spatial  # noqa: E401 (produc
 build_company.build()
 shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.',
            blocks={'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
-shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', blocks={'more': build_company.CAREERS_MORE})
+shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', css=('art',), blocks={'hero': build_company.CAREERS_HERO, 'more': build_company.CAREERS_MORE})
 shell.sync('one', 'DORK One', 'Our most advanced platform yet.',
            blocks={'bar': shell.bar('one', 'DORK One'), 'extras': shell.extras('one')})
 
