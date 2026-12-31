@@ -21,6 +21,29 @@ def tiles(title, items):
     return f'<section class="pr">\n<div class="w">\n<h2>{title}</h2>\n<div class="pr-g">' + ''.join(f'<div class="rv"><h3>{a}</h3><p>{b}</p></div>' for a, b in items) + '</div>\n</div>\n</section>\n'
 
 
+# ---------- Comparison thumbnails (120 x 80, drawn in the product's own materials) ----------
+def _thumb(art, defs=''):
+    return f'<svg viewBox="0 0 120 80" aria-hidden="true">{"<defs>" + defs + "</defs>" if defs else ""}{art}</svg>'
+
+
+def _lin(id, a, b):
+    return f'<linearGradient id="{id}" x2="1" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+
+
+def _orb(id):
+    return f'<radialGradient id="{id}" cx="36%" cy="30%" r="80%"><stop stop-color="#fff"/><stop offset=".45" stop-color="#9a9a9f"/><stop offset="1" stop-color="#1d1d1f"/></radialGradient>'
+
+
+THUMBS = {
+    'one': _thumb('<rect x="24" y="12" width="72" height="47" rx="4" fill="#1d1d1f" stroke="#6e6e73"/><rect x="26.5" y="14.5" width="67" height="42" rx="2" fill="#fff"/><path d="M26.5 16.5a2 2 0 0 1 2-2H42v42H28.5a2 2 0 0 1-2-2z" fill="#ececef"/><g fill="#d1d1d6"><rect x="46" y="19" width="13" height="9" rx="1.5"/><rect x="62" y="19" width="13" height="9" rx="1.5"/><rect x="78" y="19" width="12" height="9" rx="1.5"/></g><rect x="46" y="32" width="44" height="20" rx="1.5" fill="#f2f2f4"/><path d="M49 48h38" stroke="#1d1d1f" stroke-width="1.5"/><path d="M15 59h90c0 4-3 6-7 6H22c-4 0-7-2-7-6z" fill="url(#t1)"/>', _lin('t1', '#e0e1e5', '#a1a1a6')),
+    'ai': _thumb('<circle cx="60" cy="40" r="31" fill="none" stroke="#8e8e93" stroke-opacity=".45"/><circle cx="60" cy="40" r="24" fill="none" stroke="#8e8e93" stroke-opacity=".8"/><circle cx="60" cy="40" r="15" fill="url(#t2)"/>', _orb('t2')),
+    'cloud': _thumb('<path d="M28 20a5 5 0 0 1 5-5h16l6 7h32a5 5 0 0 1 5 5v33H28z" fill="#a1a1a6"/><rect x="28" y="28" width="64" height="38" rx="5" fill="url(#t3)"/>', _lin('t3', '#f0f0f2', '#c2c2c7')),
+    'feed': _thumb('<rect x="42" y="6" width="36" height="68" rx="8" fill="#1d1d1f" stroke="#6e6e73"/><rect x="44.5" y="8.5" width="31" height="63" rx="5.5" fill="#fff"/><rect x="54" y="11" width="12" height="3.5" rx="1.75" fill="#1d1d1f"/><g fill="url(#t4)"><circle cx="50" cy="21" r="2.5"/><path d="M44.5 26h31v17h-31z"/><circle cx="50" cy="50" r="2.5"/><path d="M44.5 55h31v11a5.5 5.5 0 0 1-5.5 5.5H50a5.5 5.5 0 0 1-5.5-5.5z"/></g>', _lin('t4', '#e5e5ea', '#a1a1a6')),
+    'premium': _thumb('<rect x="21.5" y="15.5" width="77" height="49" rx="6" fill="url(#t5)" stroke="#6e6e73" stroke-opacity=".5"/><circle cx="31" cy="25" r="3" fill="none" stroke="#f5f5f7" stroke-width="1.2"/><rect x="82" y="21.5" width="10" height="7.5" rx="1.5" fill="#c7c7cc"/><path d="M28 56h26" stroke="#8e8e93" stroke-width="1.5"/>', _lin('t5', '#48484c', '#0c0c0d')),
+    'spatial': _thumb('<path d="M79.0 40.0L92.5 45.7L77.9 46.5L88.6 56.5L74.6 52.2L81.2 65.3L69.5 56.5L71.3 71.0L63.3 58.7L60.0 73.0L56.7 58.7L48.7 71.0L50.5 56.5L38.8 65.3L45.4 52.2L31.4 56.5L42.1 46.5L27.5 45.7L41.0 40.0L27.5 34.3L42.1 33.5L31.4 23.5L45.4 27.8L38.8 14.7L50.5 23.5L48.7 9.0L56.7 21.3L60.0 7.0L63.3 21.3L71.3 9.0L69.5 23.5L81.2 14.7L74.6 27.8L88.6 23.5L77.9 33.5L92.5 34.3Z" fill="url(#t6)" stroke="#6e6e73" stroke-opacity=".4" stroke-width=".6"/><circle cx="60" cy="40" r="19" fill="url(#t6)"/>', _orb('t6')),
+}
+
+
 # ---------- Newsroom ----------
 NEWS = [
     ('spatial-design', '2026-12-22', 'December 22, 2026', 'Product', shell.alien('A new design for DORK Spatial.'),
@@ -118,17 +141,20 @@ def build():
 </div>
 </section>''')
 
-    rows = [('Purpose', 'Work', 'Intelligence', 'Storage', 'News', 'Membership', 'Presence'),
+    big = lambda n, t: f'<b>{n}</b>{t}'
+    yes = '<span class="yes" role="img" aria-label="Yes"></span>'
+    rows = [('Highlight', big('1', 'Unified workspace'), big('128K', 'Token context'), big('2&nbsp;TB', 'Capacity'), big('15&nbsp;min', 'Daily limit'), big('5', 'Products included'), big('90&nbsp;Hz', 'Micro-OLED')),
+            ('Purpose', 'Work', 'Intelligence', 'Storage', 'News', 'Membership', 'Presence'),
             ('Price', '$0', '$0 per token', '$0', '$0', '$0 per month', '$0'),
             ('Platforms', 'Web, desktop, mobile', 'Web, desktop, API', 'Web, desktop, mobile', 'Web, mobile', 'All DORK products', 'DORK Spatial headset'),
             ('Customer data', 'None collected', 'None retained', '0 B stored', 'None collected', 'None collected', 'None uploaded'),
-            ('Highlight', 'Unified workspace', '128K context', '2 TB capacity', '15 min daily limit', 'Entire lineup', '90 Hz micro-OLED'),
-            ('Included in Premium', 'Yes', 'Yes', 'Yes', 'Yes', '&mdash;', 'Yes')]
-    th = ''.join(f'<th scope="col"><a href="{s}.html">{n}</a></th>' for s, n, _ in shell.PRODUCTS)
-    tr = ''.join(f'<tr><th scope="row">{r[0]}</th>' + ''.join(f'<td>{c}</td>' for c in r[1:]) + '</tr>\n' for r in rows)
+            ('Included in Premium', yes, yes, yes, yes, '&mdash;', yes)]
+    # Explicit roles keep the table semantics where phones lay rows out as grids.
+    th = ''.join(f'<th scope="col" role="columnheader"><a href="{s}.html">{THUMBS[s]}<span>{n}</span><em class="lk">Learn more</em></a></th>\n' for s, n, _ in shell.PRODUCTS)
+    tr = ''.join(f'<tr role="row"{" class=big" if r[0] == "Highlight" else ""}><th scope="row" role="rowheader">{r[0]}</th>' + ''.join(f'<td role="cell">{c}</td>' for c in r[1:]) + '</tr>\n' for r in rows)
     shell.page('compare', 'Compare DORK products', 'Find the right DORK product.',
         hero('Compare products.', 'Find the right DORK product.')
-        + f'<div class="w wide"><div class="tb-x" role="region" aria-label="Product comparison" tabindex="0"><table class="cmp-t">\n<thead><tr><td></td>{th}</tr></thead>\n<tbody>\n{tr}</tbody></table></div></div>\n')
+        + f'<div class="w wide"><div class="tb-x" role="region" aria-label="Product comparison" tabindex="0"><table class="cmp-t cmp-p" role="table">\n<thead role="rowgroup"><tr role="row"><td role="cell"></td>{th}</tr></thead>\n<tbody role="rowgroup">\n{tr}</tbody></table></div></div>\n')
 
     # ---------- Trust and legal ----------
     def legal(slug, title, desc, secs, date=True):
