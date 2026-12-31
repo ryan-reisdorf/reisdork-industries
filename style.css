@@ -488,6 +488,36 @@ html:has(.pn){scroll-padding-top:116px}
 .cmp-p tbody tr>*,.cmp-p tbody tr:first-child>*{border:0;padding:0 12px 0 0}
 .cmp-p tbody th{grid-column:1/-1;justify-self:start;font-size:14px;padding-bottom:6px!important}
 }
+.perf{padding:96px 0}
+.perf+.spec{padding-top:0}
+.perf h2{font-size:clamp(32px,4.5vw,48px);font-weight:600;letter-spacing:-.02em;margin-bottom:32px}
+.perf-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:734px){.perf-g{grid-template-columns:minmax(0,1fr)}}
+.fig{margin:0;background:var(--tile);border-radius:28px;padding:28px}
+.fig h3{font-size:21px;font-weight:600;letter-spacing:-.015em}
+.fig figcaption p{color:var(--dim);font-size:15px}
+.fig-v{display:flex;align-items:baseline;gap:10px;margin:18px 0 26px;font-size:48px;line-height:1;font-weight:600;letter-spacing:-.03em}
+.fig-v small{font-size:15px;font-weight:400;letter-spacing:-.01em;color:var(--dim)}
+.fig-plot{position:relative;height:190px;padding:0 0 30px 44px;font-size:13px;color:var(--dim)}
+.fig-ax{position:absolute;inset:0 0 30px;display:flex;flex-direction:column;justify-content:space-between}
+.fig-ax span{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:10px;height:0;line-height:0;white-space:nowrap}
+.fig-ax span::after{content:"";border-top:1px solid var(--line)}
+.fig-qs{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));height:100%}
+.fig-qs div{position:relative}
+.fig-qs div::before{content:"";position:absolute;top:0;bottom:0;left:50%;border-left:1px solid var(--dim);opacity:0}
+.fig-qs div:hover::before{opacity:1}
+.fig-qs small{position:absolute;top:100%;left:0;right:0;padding-top:10px;text-align:center;font-size:13px}
+.fig-qs i{position:absolute;left:50%;bottom:0;background:var(--ink)}
+.fig-line i{width:10px;height:10px;margin:0 0 -5px -5px;border-radius:50%;box-shadow:0 0 0 2px var(--tile);z-index:1}
+.fig-line .fig-qs::before{content:"";position:absolute;left:12.5%;right:12.5%;bottom:-1px;height:2px;background:var(--ink);transform-origin:0 50%}
+.fig-bars i{width:44px;max-width:60%;height:3px;translate:-50%;border-radius:2px 2px 0 0}
+.fig-qs span{position:absolute;z-index:2;left:50%;bottom:22px;translate:-50%;display:grid;padding:8px 12px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:12px;line-height:1.35;white-space:nowrap;opacity:0;transition:opacity .15s;pointer-events:none}
+.fig-qs span b{font-size:15px;font-weight:600}
+.fig-qs div:hover span{opacity:1}
+@supports (animation-timeline:view()){
+.fig-line .fig-qs::before{animation:draw linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+@keyframes draw{from{transform:scaleX(0)}}
+}
 .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:0 22px 80px}
 .tabs a{border:1px solid var(--line);border-radius:980px;padding:0 20px;min-height:44px;display:flex;align-items:center;font-size:15px}
 .tabs a:hover{border-color:var(--ink)}
