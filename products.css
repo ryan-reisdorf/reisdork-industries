@@ -556,6 +556,11 @@
 .x-build:has(.k1:checked) .m2,.x-build:has(.k2:checked) .m1{display:none}
 .x-build:has(.b1:not(:checked)) .l1,.x-build:has(.b2:not(:checked)) .l2,.x-build:has(.b3:not(:checked)) .l3,.x-build:has(.b4:not(:checked)) .l4,.x-build:has(.b5:not(:checked)) .l5{max-height:0;opacity:0;padding:0}
 
+/* Product render */
+.x-render{margin:12px 12px 0;border-radius:28px;overflow:hidden}
+.x-render img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:92vh;object-fit:cover}
+@media(max-width:600px){.x-render img{aspect-ratio:4/5}}
+
 /* Tech specs */
 .xspec{padding:128px 0 96px}
 .xspec h2{font-size:clamp(44px,7.4vw,104px);line-height:.96;letter-spacing:-.045em;font-weight:600;margin-bottom:56px}

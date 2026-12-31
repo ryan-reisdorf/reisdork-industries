@@ -28,11 +28,18 @@ def panes(items, cls=''):
     return f'<div class="xps {cls}">' + ''.join(f'<div class="xp p{i}">{x}</div>\n' for i, x in enumerate(items, 1)) + '</div>'
 
 
-def specs(groups):
+ART = {'one': 'Laptop, open, in brushed aluminium', 'ai': 'Polished sphere inside orbiting steel rings and glass',
+       'cloud': 'Stack of frosted glass and metal slabs with a chrome sphere', 'feed': 'Phone standing on a dark reflective floor',
+       'premium': 'Black metal membership card with a silver chip'}
+
+
+def specs(slug):
+    """Product render and grouped tech specs."""
     out = ''
-    for g, rows in groups:
+    for g, rows in SPECS[slug]:
         out += f'<div class="xsg"><h3>{g}</h3><dl>' + ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in rows) + '</dl></div>\n'
-    return f'<section class="xspec" id="specs">\n<div class="w">\n<h2>Tech specs.</h2>\n{out}</div>\n</section>'
+    art = f'<div class="x-render"><img src="media/art/{slug}.webp" alt="{ART[slug]}" width="1920" height="1080" loading="lazy" decoding="async"></div>\n'
+    return art + f'<section class="xspec" id="specs">\n<div class="w">\n<h2>Tech specs.</h2>\n{out}</div>\n</section>'
 
 
 # ---------- DORK One ----------

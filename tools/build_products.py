@@ -1,7 +1,7 @@
 """Generate DORK product pages (except one.html and spatial.html).
 Run from repo root: python3 tools/build.py"""
 import shell
-from products_deep import DEMOS, specs, SPECS
+from products_deep import DEMOS, specs
 def page(slug,name,tag,mock,feats,head2,sub2):
     fe=''.join(f'<div class="rv"><big>{a}</big><h3>{b}</h3><p>{c}</p></div>' for a,b,c in feats)
     first,second=DEMOS[slug]
@@ -23,7 +23,7 @@ def page(slug,name,tag,mock,feats,head2,sub2):
 <div class="feat">{fe}</div>
 
 {second}
-{specs(SPECS[slug])}
+{specs(slug)}
 
 {shell.extras(slug)}''',css=('products',),before=shell.bar(slug,name)+'\n\n')
 

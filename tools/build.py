@@ -7,7 +7,7 @@ shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better 
            blocks={'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
 shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', blocks={'more': build_company.CAREERS_MORE})
 shell.sync('one', 'DORK One', 'Our most advanced platform yet.', css=('products',),
-           blocks={'tour': products_deep.DEMOS['one'][0], 'focus': products_deep.DEMOS['one'][1], 'specs': products_deep.specs(products_deep.SPECS['one']),
+           blocks={'tour': products_deep.DEMOS['one'][0], 'focus': products_deep.DEMOS['one'][1], 'specs': products_deep.specs('one'),
                    'bar': shell.bar('one', 'DORK One'), 'extras': shell.extras('one')})
 
 urls = sorted(f[:-5] for f in glob.glob('*.html') if f != '404.html')
