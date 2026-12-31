@@ -4,6 +4,8 @@ Run from repo root: python3 tools/render_art.py hall still ... [--draft]
 Writes media/art/. Every room and object is invented."""
 import glob, math, os, random, subprocess, sys
 import bpy
+import numpy as np
+from PIL import Image
 from art_kit import *  # noqa: F403
 from art_kit import V, OUT, TMP, _finish
 
@@ -539,8 +541,17 @@ def loop(frames=72, w=1120, h=630):
         s.render.filepath = f
         bpy.ops.render.render(write_still=True)
     if len(glob.glob(f'{TMP}/loop-*.png')) >= frames:
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-stream_loop', '2', '-framerate', '12', '-i', f'{TMP}/loop-%04d.png', '-ss', '6', '-t', '6', '-vf', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,hue=s=0,eq=gamma=1.05,vignette=PI/7,noise=alls=3:allf=t',
-                        '-c:v', 'libx264', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', f'{OUT}/lounge.mp4'], check=True)
+        # Paint out the sliver of sun that slips past the curtain onto the wall at full swing.
+        x0, y0, x1, y1 = (round(v*w/1120) for v in (220, 380, 256, 458))
+        src = np.asarray(Image.open(f'{TMP}/loop-{round(frames*.42):04d}.png').convert('RGB')).astype(float)[y0:y1, x0:x1]
+        for i in range(round(frames*.43), round(frames*.72)):
+            f = f'{TMP}/loop-{i:04d}.png'
+            a = np.asarray(Image.open(f).convert('RGB')).astype(float)
+            p = a[y0:y1, x0:x1]
+            a[y0:y1, x0:x1] = src+(p[:, -4:]-src[:, -4:]).mean()
+            Image.fromarray(a.clip(0, 255).astype('uint8')).save(f)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-stream_loop', '2', '-framerate', '12', '-i', f'{TMP}/loop-%04d.png', '-ss', '6', '-t', '6', '-vf', 'minterpolate=fps=24:mi_mode=mci:mc_mode=aobmc:vsbmc=1,hue=s=0,colorlevels=rimin=.03:gimin=.03:bimin=.03:rimax=.95:gimax=.95:bimax=.95,vignette=PI/11,noise=alls=3:allf=t',
+                        '-c:v', 'libx264', '-crf', '21', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-an', f'{OUT}/lounge.mp4'], check=True)
 
 
 SCENES = {f.__name__: f for f in (hall, still, one, ai, cloud, feed, premium, desk, table, lounge, notes, chair1, chair2, chair3, chair4, chair5, loop)}
