@@ -21,6 +21,26 @@ def tiles(title, items):
     return f'<section class="pr">\n<div class="w">\n<h2>{title}</h2>\n<div class="pr-g">' + ''.join(f'<div class="rv"><h3>{a}</h3><p>{b}</p></div>' for a, b in items) + '</div>\n</div>\n</section>\n'
 
 
+# ---------- Renders and ink drawings (media/art, made by tools/render_art.py and tools/draw_art.py) ----------
+def art(name, alt, w, h, eager=False):
+    return f'<img src="media/art/{name}" alt="{alt}" width="{w}" height="{h}"' + ('' if eager else ' loading="lazy"') + ' decoding="async">'
+
+
+def inks(title, items):
+    """Tiles headed by a drawing: (drawing, alt, heading, text)."""
+    li = ''.join(f'<li class="rv">{art(f"ink-{i}.svg", alt, 400, 300)}<h3>{a}</h3><p>{b}</p></li>\n' for i, alt, a, b in items)
+    return f'<section class="inks">\n<div class="w">\n<h2>{title}</h2>\n<ul>\n{li}</ul>\n</div>\n</section>\n'
+
+
+LEADERS = [('Chief Executive Officer', 'Wooden chair'), ('Chief Operating Officer', 'Steel cantilever chair'), ('Chief Financial Officer', 'Three-legged stool'),
+           ('Chief Technology Officer', 'Task chair'), ('Chief People Officer', 'Upholstered armchair')]
+
+
+def leadership():
+    li = ''.join(f'<li><figure>{art(f"chair{i}.webp", f"{alt} in a photo studio", 960, 1200)}</figure><h3>{r}</h3><a class="lk" href="careers.html" aria-label="{r}: applications open">Applications open</a></li>\n' for i, (r, alt) in enumerate(LEADERS, 1))
+    return f'<section class="lead" id="leadership">\n<div class="w">\n<h2>Leadership.</h2>\n<ul>\n{li}</ul>\n</div>\n</section>\n'
+
+
 # ---------- Comparison thumbnails (120 x 80, drawn in the product's own materials) ----------
 def _thumb(art, defs=''):
     return f'<svg viewBox="0 0 120 80" aria-hidden="true">{"<defs>" + defs + "</defs>" if defs else ""}{art}</svg>'
@@ -77,15 +97,15 @@ def news_strip():
 def build():
     shell.page('about', 'About Reisdork', 'Building nothing today for a better tomorrow.',
         hero('Building nothing today for a better tomorrow.', 'About Reisdork Industries')
+        + '<figure class="bleed">' + art('table.webp', 'Meeting room with a long table, nine chairs and a clean whiteboard', 1600, 1200, True) + '</figure>\n'
         + '<section class="state"><div class="w rv"><small>Our mission</small><h2>Be happier. Do nothing.</h2></div></section>\n'
-        + tiles('Our principles.', [
-            ('Restraint', 'We ship only what is needed.'),
-            ('Privacy', 'We do not collect what we do not need.'),
-            ('Time', 'We design for less time on screen.'),
-            ('Access', 'Every product. Every person. $0.')])
-        + table('Leadership.', [(r, '<a class="lk" href="careers.html">Applications open</a>') for r in
-            ('Chief Executive Officer', 'Chief Operating Officer', 'Chief Financial Officer', 'Chief Technology Officer', 'Chief People Officer')], 'leadership')
-        + table('Company facts.', [('Founded', '2026'), ('Headquarters', 'Remote, United States'), ('Products', '6'), ('Ownership', 'Private'), ('Revenue', '$0'), ('Hiring', 'All levels')], 'facts'))
+        + inks('Our principles.', [
+            ('restraint', 'Drawing of one pear on a long table', 'Restraint', 'We ship only what is needed.'),
+            ('privacy', 'Drawing of a closed front door', 'Privacy', 'We do not collect what we do not need.'),
+            ('time', 'Drawing of a person resting under a tree', 'Time', 'We design for less time on screen.'),
+            ('access', 'Drawing of an open garden gate', 'Access', 'Every product. Every person. $0.')])
+        + leadership()
+        + table('Company facts.', [('Founded', '2026'), ('Headquarters', 'Remote, United States'), ('Products', '6'), ('Ownership', 'Private'), ('Revenue', '$0'), ('Hiring', 'All levels')], 'facts'), css=('art',))
 
     arts = ''.join(f'<article id="{i}">\n<p class="meta"><time datetime="{iso}">{d}</time> &middot; {k}</p>\n<h2>{t}</h2>\n' + ''.join(f'<p>{p}</p>\n' for p in ps) + f'<a class="lk" href="{h}">{l}</a>\n</article>\n' for i, iso, d, k, t, ps, h, l in NEWS)
     shell.page('newsroom', 'Newsroom', 'News from Reisdork Industries.',
@@ -123,9 +143,10 @@ def build():
 
     shell.page('impact', 'Impact', 'A lighter footprint, by design.',
         hero('Impact.', 'A lighter footprint, by design.')
+        + '<figure class="wide-ink">' + art('ink-valley.svg', 'Drawing of an open valley with a stream', 1200, 420, True) + '</figure>\n'
         + cards([('0', 'Units manufactured.', 'Fiscal year 2026.'), ('0', 'Shipments.', 'Across all regions.'), ('0', 'Stores.', 'No retail footprint.')])
         + tiles('People.', [('One pay band', 'The same base compensation at every level.'), ('Self-selected titles', 'Every role is open to every applicant.'), ('Flexible schedules', 'Set by each team member.'), ('Rest', 'Time off is not capped.')])
-        + tiles('Society.', [('Attention', 'No engagement targets.'), ('Data', 'No advertising profiles.'), ('Price', '$0 across the lineup.'), ('Growth', 'Sufficiency over scale.')]))
+        + tiles('Society.', [('Attention', 'No engagement targets.'), ('Data', 'No advertising profiles.'), ('Price', '$0 across the lineup.'), ('Growth', 'Sufficiency over scale.')]), css=('art',))
 
     shell.page('support', 'Support', 'How can we help?',
         hero('Support.', 'How can we help?')
@@ -202,9 +223,18 @@ def build():
         ('Feedback', [f'Select Accessibility on the contact form. {contact}.'])], date=False)
 
     shell.page('404', 'Page not found', 'This page is not available.',
-        hero('Page not found.', 'This page is not available.', '<div class="ctas in d2"><a class="pb" href="index.html">Return home</a><a class="pb o" href="support.html">Get support</a></div>\n'), base=True)
+        hero('Page not found.', 'This page is not available.', '<div class="ctas in d2"><a class="pb" href="index.html">Return home</a><a class="pb o" href="support.html">Get support</a></div>\n')
+        + '<figure class="wide-ink">' + art('ink-signpost.svg', 'Drawing of a signpost with blank signs', 1000, 460, True) + '</figure>\n', css=('art',), base=True)
 
 
-CAREERS_MORE = tiles('How we hire.', [('1. Apply', 'Select your title and submit the form.'), ('2. Review', 'Applications are reviewed individually.'), ('3. Offer', 'One pay band. No negotiation.')]) \
-    + tiles('Benefits.', [('Remote', 'Work from anywhere.'), ('Flexible', 'Set your own schedule.'), ('Uncapped time off', 'Available from day one.'), ('Title of choice', 'Any function. Any level.')]) \
+CAREERS_HERO = '<figure class="cv in d3"><video src="media/art/lounge.mp4" poster="media/art/lounge.webp" autoplay muted loop playsinline preload="auto" aria-label="Daybed beside an open window, curtains moving"></video>' + art('lounge.webp', 'Daybed beside an open window', 1920, 1080).replace('<img', '<img class="still"') + '</figure>'
+CAREERS_MORE = '<section class="spaces">\n<div class="w">\n<h2>Where we work.</h2>\n<div class="sp-g">\n' \
+    + f'<figure class="rv">{art("desk.webp", "Oak desk with a closed laptop, a lamp and one mug", 1600, 1200)}<figcaption>Home office</figcaption></figure>\n' \
+    + f'<figure class="rv">{art("notes.webp", "New notebook, pencil and coffee on an oak desk", 1600, 1200)}<figcaption>Planning</figcaption></figure>\n</div>\n</div>\n</section>\n' \
+    + tiles('How we hire.', [('1. Apply', 'Select your title and submit the form.'), ('2. Review', 'Applications are reviewed individually.'), ('3. Offer', 'One pay band. No negotiation.')]) \
+    + inks('Benefits.', [
+        ('remote', 'Drawing of a cabin beside a lake', 'Remote', 'Work from anywhere.'),
+        ('flexible', 'Drawing of a person in a hammock', 'Flexible', 'Set your own schedule.'),
+        ('timeoff', 'Drawing of a deck chair and parasol by the sea', 'Uncapped time off', 'Available from day one.'),
+        ('title', 'Drawing of a desk with a blank nameplate', 'Title of choice', 'Any function. Any level.')]) \
     + shell.faq([('What is the base compensation?', '$0, at every level.'), ('Can I apply for an executive role?', 'Yes. All titles are open.'), ('Is experience required?', 'All backgrounds are welcome.'), ('How is my information used?', 'See the <a href="privacy.html">Privacy Policy</a>.')])
