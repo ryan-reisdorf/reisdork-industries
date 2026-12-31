@@ -1,0 +1,61 @@
+/* PDF layout, US Letter */
+@page{size:8.5in 11in;margin:0}
+*,*::before,*::after{animation:none!important;transition:none!important}
+html{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font:10.5pt/1.45 Inter,sans-serif!important;letter-spacing:-.01em;color:#1d1d1f}
+h1,h2,.ar-big dd,.fig-v,.ar-m dd{font-family:"Inter Display",Inter,sans-serif}
+.p{position:relative;width:8.5in;height:11in;padding:.6in .7in;overflow:hidden;break-after:page;display:flex;flex-direction:column}
+.p:last-child{break-after:auto}
+.p header{display:flex;justify-content:space-between;font-size:8.5pt;color:var(--dim);border-bottom:1px solid var(--line);padding-bottom:.12in;margin-bottom:.55in}
+.p>h2{font-size:44pt;line-height:1;letter-spacing:-.04em;font-weight:600;margin:0 0 .5in}
+.no{position:absolute;right:.7in;bottom:.45in;font-size:8.5pt;color:var(--dim)}
+.cov{background:#000;color:#f5f5f7}
+.cov h1{flex:1;display:flex;flex-direction:column;font-weight:600;letter-spacing:-.03em}
+.cov h1>span:first-child{font-size:15pt}
+.cov h1 em{font-style:normal;font-size:42pt;line-height:1;margin-top:auto}
+.cov .ar-n{flex-direction:column;gap:.2in;margin-top:.45in}
+.cov .ar-n svg{flex:none;width:95%}.cov .ar-n svg+svg{width:79.3%}
+.bk{justify-content:space-between}
+.bk i{width:.42in;height:.42in;border-radius:50%;border:.055in solid #f5f5f7}
+.bk p{font:600 40pt/1.05 "Inter Display",Inter,sans-serif;letter-spacing:-.035em}
+.bk small{font-size:8.5pt;color:#a1a1a6}
+.ar-big{gap:.5in .2in}
+.ar-big dd{font-size:128pt}
+.ar-big div:nth-child(n+3) dd{font-size:78pt}
+.ar-big dt{font-size:11pt;margin-top:.08in}
+.toc{list-style:none;margin:auto 0 .5in;padding:0;border-top:1px solid var(--line)}
+.toc li{display:flex;justify-content:space-between;padding:.085in 0;border-bottom:1px solid var(--line)}
+.lt>h2{font-size:60pt;max-width:6.6in;margin-bottom:.6in}
+.let{margin-left:2.1in}
+.let p{font-size:12.5pt;line-height:1.5}
+.let p+p{margin-top:.17in}
+.let .sig{display:grid;font-size:10pt;border-top:1px solid var(--line);padding-top:.15in;margin-top:.35in}
+.sig b{font-weight:600}
+.ar-cal div{grid-template-columns:.45in 1fr;font-size:8.5pt}
+.ar-cal div+div{margin-top:.07in}
+.ev{list-style:none;margin:.55in 0 0;padding:0}
+.ev li{display:grid;grid-template-columns:2.1in 1fr;border-top:1px solid var(--line);padding:.13in 0}
+.ev time{color:var(--dim)}.ev b{font-weight:600}
+.fig{border-radius:14pt;padding:.24in}
+.fig h3{font-size:13pt}.fig figcaption p,.fig-v small{font-size:9.5pt}.fig-v{font-size:34pt}
+.fig-plot{height:1.75in;font-size:8.5pt}.fig-qs small{font-size:8.5pt}
+.fig-qs span{display:none}
+.perf-g+.ar-t{margin-top:.5in}
+.ar-t{font-size:10pt}
+.ar-t caption{font-size:13pt}
+.ar-t thead th{font-size:8.5pt}
+.ar-t th,.ar-t td{padding:.075in 0}
+.ar-t .h th{padding-top:.2in}
+.stm h3{font-size:18pt;font-weight:600;letter-spacing:-.02em}
+.stm .when{color:var(--dim);font-size:9.5pt;margin:.03in 0 .12in}
+.stm caption{display:none}
+.ar-t thead th+th{width:12%}
+.stm+.stm{margin-top:.5in}
+.ar-t+.ar-m{margin-top:.5in}
+.ar-m div{padding:.075in 0}.ar-m dd{font-size:20pt}
+.ar-no li{grid-template-columns:.5in 1fr;padding:.15in 0}.ar-no h3{font-size:11.5pt}
+.blk{background:#000;color:#f5f5f7;--dim:#a1a1a6;--line:#2c2c2e}
+.lg{margin-top:auto;margin-bottom:.45in;max-width:4.6in;font-size:8.5pt;color:var(--dim)}
+.dense header{margin-bottom:.35in}
+.dense .ar-t th,.dense .ar-t td{padding:.052in 0}.dense .ar-t .h th{padding-top:.14in}
+.dense .stm+.stm{margin-top:.32in}
