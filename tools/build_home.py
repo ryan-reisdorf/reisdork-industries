@@ -1,4 +1,4 @@
-"""Homepage customer story. Appears once customers.html is in the repo; run: python3 tools/build.py"""
+"""Homepage blocks that depend on other pages: the customer story (customers.html) and the hero film button (film.html); run: python3 tools/build.py"""
 import os
 
 STORY = '''<section class="cu-s">
@@ -10,3 +10,8 @@ STORY = '''<section class="cu-s">
 
 def story():
     return STORY if os.path.exists('customers.html') else ''
+
+
+def cta():
+    href, text = ('film.html', 'Watch the film') if os.path.exists('film.html') else ('compare.html', 'Compare products')
+    return f'<a class="pb o" href="{href}">{text}</a>'

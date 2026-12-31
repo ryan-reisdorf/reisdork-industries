@@ -4,7 +4,7 @@ import shell, build_company, build_products, build_spatial, build_home  # noqa: 
 
 build_company.build()
 shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.', css=('home',),
-           blocks={'stories': build_home.story(), 'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
+           blocks={'cta': build_home.cta(), 'stories': build_home.story(), 'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
 shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', blocks={'more': build_company.CAREERS_MORE})
 shell.sync('one', 'DORK One', 'Our most advanced platform yet.',
            blocks={'bar': shell.bar('one', 'DORK One'), 'extras': shell.extras('one')})
