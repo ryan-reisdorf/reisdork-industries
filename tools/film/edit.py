@@ -116,14 +116,15 @@ def frame(i):
 
 
 def encode(size, out, frames, crf, audio=None):
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'gray', '-s', f'{size[0]}x{size[1]}', '-r', str(FPS), '-i', '-']
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'yuv420p', '-color_range', 'tv', '-s', f'{size[0]}x{size[1]}', '-r', str(FPS), '-i', '-']
     if audio:
         cmd += ['-i', audio, '-af', 'loudnorm=I=-17:TP=-1.5:LRA=11', '-ar', '48000', '-c:a', 'aac', '-b:a', '160k', '-shortest']
-    cmd += ['-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,lutyuv=u=128:v=128', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+    cmd += ['-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
             '-c:v', 'libx264', '-preset', 'slower', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]
+    grey = b'\x80' * (size[0] * size[1] // 2)
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for f in frames:
-        p.stdin.write(f.tobytes())
+        p.stdin.write((f * (219 / 255) + 16.5).astype(np.uint8).tobytes() + grey)      # video-range luma, neutral chroma
     p.stdin.close()
     assert p.wait() == 0
 
