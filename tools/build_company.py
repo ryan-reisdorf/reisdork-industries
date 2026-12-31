@@ -44,6 +44,13 @@ THUMBS = {
 }
 
 
+def quarterly(title, kind, label):
+    """One quarterly chart for FY 2026. Every value is $0, so marks sit on the baseline."""
+    cols = ''.join(f'<div><i></i><span>Q{q} 2026<b>$0</b></span><small>Q{q}</small></div>' for q in range(1, 5))
+    return (f'<figure class="fig rv"><figcaption><h3>{title}</h3><p>US dollars, by quarter</p></figcaption><p class="fig-v">$0<small>FY 2026</small></p>\n'
+            f'<div class="fig-plot fig-{kind}" role="img" aria-label="{label}"><div class="fig-ax"><span>$2M</span><span>$1M</span><span>$0</span></div><div class="fig-qs">{cols}</div></div></figure>\n')
+
+
 # ---------- Newsroom ----------
 NEWS = [
     ('spatial-design', '2026-12-22', 'December 22, 2026', 'Product', shell.alien('A new design for DORK Spatial.'),
@@ -88,6 +95,10 @@ def build():
     shell.page('investors', 'Investors', 'Consistent results. Long-term focus.',
         hero('Investors.', 'Consistent results. Long-term focus.')
         + cards([('$0', 'Revenue.', 'Fiscal year 2026.'), ('0%', 'Growth.', 'In line with guidance.'), ('$0', 'Debt.', 'A resilient balance sheet.')])
+        + '<section class="perf" id="performance">\n<div class="w">\n<h2>Performance.</h2>\n<div class="perf-g">\n'
+        + quarterly('Revenue', 'line', 'Line chart. Revenue was $0 in each quarter of fiscal year 2026.')
+        + quarterly('Operating expenses', 'bars', 'Bar chart. Operating expenses were $0 in each quarter of fiscal year 2026.')
+        + '</div>\n</div>\n</section>\n'
         + '''<section class="spec" id="results">
 <div class="w rv">
 <h2>Financial summary.</h2>
@@ -104,9 +115,11 @@ def build():
 </section>
 '''
         + tiles('Governance.', [('Objective', 'Growth is not a target.'), ('Compensation', 'One pay band, from entry level to executive.'), ('Lobbying', '$0 in political spending.'), ('Advertising', '$0 in paid media.')])
+        + table('Shareholder information.', [('Ownership', 'Private'), ('Listing', 'Not listed'), ('Securities offered', 'None'), ('Fiscal year end', 'December 31'), ('Reporting', 'Annual')], 'shareholders')
         + shell.faq([('Is Reisdork Industries publicly traded?', 'No. Reisdork Industries is privately held.'),
                      ('Can I invest?', 'Reisdork Industries does not offer securities or accept investment.'),
-                     ('When are results reported?', 'Annually.')], 'Investor questions.'))
+                     ('When are results reported?', 'Annually.')], 'Investor questions.')
+        + '\n<section class="state"><div class="w"><small>Investor relations</small><h2><a class="lk" href="support.html#contact">Contact us</a></h2></div></section>')
 
     shell.page('impact', 'Impact', 'A lighter footprint, by design.',
         hero('Impact.', 'A lighter footprint, by design.')
