@@ -4,8 +4,9 @@ import shell, build_company, build_film, build_products, build_spatial  # noqa: 
 
 build_company.build()
 build_film.build()
-shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.',
-           blocks={'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
+film = {'film': build_film.FILM_TILE} if '<!-- film -->' in open('index.html').read() else {}
+shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.', css=('film',) if film else (),
+           blocks={**film, 'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
 shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', blocks={'more': build_company.CAREERS_MORE})
 shell.sync('one', 'DORK One', 'Our most advanced platform yet.',
            blocks={'bar': shell.bar('one', 'DORK One'), 'extras': shell.extras('one')})

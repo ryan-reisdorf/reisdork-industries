@@ -186,7 +186,7 @@ class Screen:
 
     def show(self, x, on=1.0):
         """x: 0..1 through the capture."""
-        f = self.files[int(round(x * (len(self.files)))) % len(self.files)]
+        f = self.files[int(x * len(self.files) + 1e-6) % len(self.files)]
         if self.img.filepath != f:
             self.img.filepath = f
             self.img.reload()

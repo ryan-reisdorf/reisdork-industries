@@ -62,12 +62,13 @@ def titles(name, t, T, title, tag):
     if name == 'ring':
         line(m, (W/2, H/2 + 10), 'Reisdork Industries', 31, 'SemiBold', window(t, 4.2, T + 1), 'm')
     if name == 'end':
-        line(m, (W/2, H/2 - 14), 'Building nothing today', 82, 'SemiBold', window(t, .7, 4.0), 'm', -.028)
-        line(m, (W/2, H/2 + 76), 'for a better tomorrow.', 82, 'SemiBold', window(t, .7, 4.0), 'm', -.028)
+        line(m, (W/2, H/2 - 14), 'Building nothing today', 82, 'SemiBold', window(t, .7, 4.0), 'm', -.022)
+        line(m, (W/2, H/2 + 76), 'for a better tomorrow.', 82, 'SemiBold', window(t, .7, 4.0), 'm', -.022)
         z = window(t, 4.2, 9)
         r = 34 * SS
         cx, cy = W/2 * SS, (H/2 - 46) * SS
-        ImageDraw.Draw(m).ellipse((cx-r, cy-r, cx+r, cy+r), outline=int(255*z), width=9*SS)
+        if z > 0:
+            ImageDraw.Draw(m).ellipse((cx-r, cy-r, cx+r, cy+r), outline=int(255*z), width=9*SS)
         line(m, (W/2, H/2 + 48), 'Be happier. Do nothing.', 34, 'Regular', z, 'm', -.01)
         line(m, (W/2, H/2 + 98), 'Reisdork Industries', 20, 'Medium', .55 * window(t, 4.6, 9), 'm', 0)
     return np.asarray(m.resize((W, H), Image.LANCZOS), np.float32) / 255
@@ -89,7 +90,7 @@ def shot(k, t):
         im = Image.open(p).convert('L')
         img = np.asarray(im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS), np.float32) / 255
     if name == 'cloud':
-        img = img * (1 - .72 * SHADE * window(t, .6, T + 1))
+        img = img * (1 - .86 * SHADE * window(t, .6, T + 1))
     m = titles(name, t, T, title, tag)
     return img * (1 - m) + m
 
@@ -111,7 +112,7 @@ def frame(i):
             a = min(ease(u / X) if k else ease(u / 1.0), 1.0)
             out = out * (1 - a) + shot(k, u) * a
     out *= 1 - ease((t - TOTAL + .8) / .8)
-    out = np.clip(out + grain[i % 8] * .006, 0, 1)
+    out = np.clip(out + grain[i % 8] * .004, 0, 1)
     return (out * 255 + .5).astype(np.uint8)
 
 
@@ -135,6 +136,14 @@ def hero_frame(i):
     return np.clip(a + g * (a > 2) + .5, 0, 255).astype(np.uint8)
 
 
+def stills():
+    """Untitled 4:3 crops for the film page."""
+    for name, f, cx in (('one', 120, 1035), ('ai', 100, 1155), ('cloud', 90, 800), ('feed', 78, 1070), ('premium', 95, 1155), ('spatial', 72, 800)):
+        im = Image.open(f'{FR}/{name}/{f:04d}.png').convert('L')
+        x = min(max(cx - 445, 0), W - 890)
+        im.crop((x, 0, x + 890, H)).resize((800, 600), Image.LANCZOS).save(f'media/film-{name}.jpg', quality=82, optimize=True, progressive=True)
+
+
 if __name__ == '__main__':
     from multiprocessing import Pool
     what = sys.argv[1]
@@ -151,5 +160,6 @@ if __name__ == '__main__':
         else:
             import score
             score.score([(s, SCENES[k][1] - X) for k, s in enumerate(starts)], TOTAL, '/tmp/film/score.wav')
-            encode((W, H), 'media/film.mp4', pool.imap(frame, range(round(TOTAL * FPS)), 4), 21, '/tmp/film/score.wav')
+            encode((W, H), 'media/film.mp4', pool.imap(frame, range(round(TOTAL * FPS)), 4), 23, '/tmp/film/score.wav')
             Image.fromarray(frame(round((starts[7] + 4.4) * FPS))).save('media/film.jpg', quality=84, optimize=True, progressive=True)
+            stills()
