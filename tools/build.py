@@ -1,10 +1,10 @@
 """Build the whole site. Run from repo root: python3 tools/build.py"""
 import glob
-import shell, build_company, build_products, build_spatial  # noqa: E401 (products and spatial write on import)
+import shell, build_company, build_products, build_spatial, build_home  # noqa: E401 (products and spatial write on import)
 
 build_company.build()
-shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.',
-           blocks={'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
+shell.sync('index', 'Reisdork Industries', 'Building nothing today for a better tomorrow.', css=('home',),
+           blocks={'cta': build_home.cta(), 'stories': build_home.story(), 'news': build_company.news_strip(), 'ferro': build_spatial.TILE})
 shell.sync('careers', 'Careers at Reisdork', 'Now hiring across all levels.', blocks={'more': build_company.CAREERS_MORE})
 shell.sync('one', 'DORK One', 'Our most advanced platform yet.',
            blocks={'bar': shell.bar('one', 'DORK One'), 'extras': shell.extras('one')})

@@ -177,7 +177,7 @@ def build():
 
     contact = '<a href="support.html#contact">Contact us</a>'
     legal('privacy', 'Privacy Policy', 'How this site handles information.', [
-        ('Summary', ['This site sets no cookies and runs no scripts, analytics or advertising.']),
+        ('Summary', ['This site sets no cookies and runs no analytics or advertising. Scripts are used for motion and store no information.']),
         ('Information you submit', ['The application form collects your name, email address, requested title, compensation confirmations and optional cover letter.', 'The contact form collects your name, email address, topic and message.']),
         ('How it is used', ['Applications are used to review candidates. Messages are used to respond to you.', 'Submitted information is not sold or used for advertising.']),
         ('Service providers', ['<ul><li><b>Formspree</b> receives, filters for spam, stores and delivers form submissions. Submitting a form takes you to formspree.io, where the <a href="https://formspree.io/legal/privacy-policy/">Formspree Privacy Policy</a> applies.</li><li><b>GitHub Pages</b> hosts this site and may log technical information, including IP addresses. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.</li></ul>']),
@@ -192,7 +192,7 @@ def build():
         ('Disclaimer', ['This site is provided as is, without warranties of any kind, to the extent permitted by law.']),
         ('Contact', [f'{contact}.'])])
     legal('security', 'Security', 'Security, by design.', [
-        ('Architecture', ['This site is static HTML and CSS. It has no accounts, no database and no scripts.']),
+        ('Architecture', ['This site is static HTML and CSS, with first-party scripts for motion. It has no accounts and no database.']),
         ('Connections', ['Pages are served by GitHub Pages. Forms are submitted to Formspree over HTTPS.']),
         ('Third parties', ['Pages load no third-party resources.']),
         ('Report a vulnerability', [f'Select Security on the contact form and include steps to reproduce. {contact}.'])], date=False)
