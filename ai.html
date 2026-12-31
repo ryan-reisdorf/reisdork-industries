@@ -78,12 +78,89 @@
 <p>Answers grounded in your workspace.</p>
 </section>
 
+<section class="xs">
+<div class="xh"><h2>Put it to work.</h2><p>Select a prompt.</p></div>
+<div class="xg n">
+<div class="x-ask"><fieldset class="xf x-say"><legend class="vh">Prompt</legend>
+<label class="xi"><input type="radio" name="ai" class="k1" checked><b>Summarize my week.</b></label>
+<label class="xi"><input type="radio" name="ai" class="k2"><b>Analyze Q4.</b></label>
+<label class="xi"><input type="radio" name="ai" class="k3"><b>Plan my day.</b></label>
+<label class="xi"><input type="radio" name="ai" class="k4"><b>Write a status update.</b></label>
+</fieldset><div class="x-chat"><div class="xps "><div class="xp p1"><p class="x-you">Summarize my week.</p><div class="x-ans"><i class="x-orb"></i><div><h4>Your week</h4><ul><li>0 meetings attended.</li><li>0 tasks outstanding.</li><li>4 projects unchanged.</li></ul><p>You are on schedule. No action is required.</p><p class="x-meta"><span>DORK AI Large</span><span>0.4 s</span><span>$0.00</span></p></div></div></div>
+<div class="xp p2"><p class="x-you">Analyze Q4.</p><div class="x-ans"><i class="x-orb"></i><div><h4>Q4 performance</h4><div class="x-q"><p><span>Oct</span><u></u><b>$0</b></p><p><span>Nov</span><u></u><b>$0</b></p><p><span>Dec</span><u></u><b>$0</b></p></div><p>Results were consistent across all three months and in line with guidance.</p><p class="x-meta"><span>DORK AI Large</span><span>0.4 s</span><span>$0.00</span></p></div></div></div>
+<div class="xp p3"><p class="x-you">Plan my day.</p><div class="x-ans"><i class="x-orb"></i><div><h4>Thursday, December 17</h4><div class="x-hrs"><p><span>9:00 AM</span><b>Available</b></p><p><span>10:00 AM</span><b>Available</b></p><p><span>11:00 AM</span><b>Available</b></p><p><span>12:00 PM</span><b>Available</b></p><p><span>1:00 PM</span><b>Available</b></p><p><span>2:00 PM</span><b>Available</b></p></div><p>Your calendar is clear. I recommend no changes.</p><p class="x-meta"><span>DORK AI Large</span><span>0.4 s</span><span>$0.00</span></p></div></div></div>
+<div class="xp p4"><p class="x-you">Write a status update.</p><div class="x-ans"><i class="x-orb"></i><div><h4>Subject: Weekly status</h4><p>Hi team,</p><p>All projects remain on track. There are no updates this week, and no decisions are needed from you.</p><p>Best,<br>Operations</p><p class="x-meta"><span>DORK AI Large</span><span>0.4 s</span><span>$0.00</span></p></div></div></div>
+</div></div></div>
+</div>
+</section>
+
 <div class="feat"><div class="rv"><big>0</big><h3>Prompts stored.</h3><p>Your conversations stay yours.</p></div><div class="rv"><big>0</big><h3>Training runs on your data.</h3><p>Off by default. Off for good.</p></div><div class="rv"><big>$0</big><h3>Per token.</h3><p>Every model. Every tier.</p></div></div>
 
-<section class="spec" id="specs">
-<div class="w rv">
+<section class="xs">
+<div class="xh"><h2>One family. Four models.</h2><p>Matched to the task.</p></div>
+<div class="x-models" role="region" aria-label="Models" tabindex="0">
+<article class="x-large"><div class="x-ball"><i></i></div><h3>Large</h3><p>Complex planning and analysis.</p><dl><div><dt>Context</dt><dd>128K</dd></div><div><dt>Response</dt><dd>0.4 s</dd></div><div><dt>Per token</dt><dd>$0</dd></div></dl></article>
+<article class="x-medium"><div class="x-ball"><i></i></div><h3>Medium</h3><p>Everyday work.</p><dl><div><dt>Context</dt><dd>64K</dd></div><div><dt>Response</dt><dd>0.3 s</dd></div><div><dt>Per token</dt><dd>$0</dd></div></dl></article>
+<article class="x-small"><div class="x-ball"><i></i></div><h3>Small</h3><p>Fast, focused answers.</p><dl><div><dt>Context</dt><dd>32K</dd></div><div><dt>Response</dt><dd>0.1 s</dd></div><div><dt>Per token</dt><dd>$0</dd></div></dl></article>
+<article class="x-vision"><div class="x-ball"><i></i></div><h3>Vision</h3><p>Documents, charts and images.</p><dl><div><dt>Context</dt><dd>128K</dd></div><div><dt>Response</dt><dd>0.5 s</dd></div><div><dt>Per token</dt><dd>$0</dd></div></dl></article>
+</div>
+</section>
+<section class="xs">
+<div class="xh"><h2>Built for developers.</h2><p>One endpoint. Every model.</p></div>
+<div class="xg">
+<div class="x-api"><div class="x-code"><fieldset class="xf x-seg"><legend class="vh">Language</legend>
+<label class="xi"><input type="radio" name="api" class="k1" checked>Python</label>
+<label class="xi"><input type="radio" name="api" class="k2">JavaScript</label>
+<label class="xi"><input type="radio" name="api" class="k3">cURL</label>
+</fieldset><div class="xps "><div class="xp p1"><pre tabindex="0"><code>from dork import Client
+
+client = Client()
+
+response = client.responses.create(
+    model=<b>&quot;dork-large&quot;</b>,
+    input=<b>&quot;Draft a roadmap for next quarter.&quot;</b>,
+)
+
+print(response.output)</code></pre></div>
+<div class="xp p2"><pre tabindex="0"><code>import { Client } from <b>&quot;dork&quot;</b>;
+
+const client = new Client();
+
+const response = await client.responses.create({
+  model: <b>&quot;dork-large&quot;</b>,
+  input: <b>&quot;Draft a roadmap for next quarter.&quot;</b>,
+});
+
+console.log(response.output);</code></pre></div>
+<div class="xp p3"><pre tabindex="0"><code>curl https://api.dork.example/v1/responses \
+  -H <b>&quot;Content-Type: application/json&quot;</b> \
+  -d '{
+    <b>&quot;model&quot;</b>: <b>&quot;dork-large&quot;</b>,
+    <b>&quot;input&quot;</b>: <b>&quot;Draft a roadmap for next quarter.&quot;</b>
+  }'</code></pre></div>
+</div></div><div class="x-code x-res"><p class="x-cap"><b>Response</b><span>200 OK</span></p><pre tabindex="0"><code>{
+  <b>&quot;model&quot;</b>: <b>&quot;dork-large&quot;</b>,
+  <b>&quot;status&quot;</b>: <b>&quot;completed&quot;</b>,
+  <b>&quot;output&quot;</b>: <b>&quot;Q1 is on track.&quot;</b>,
+  <b>&quot;sources&quot;</b>: [],
+  <b>&quot;latency_ms&quot;</b>: 400,
+  <b>&quot;cost_usd&quot;</b>: 0.00,
+  <b>&quot;retained&quot;</b>: false
+}</code></pre></div></div>
+</div>
+</section>
+
+<div class="x-render"><img src="media/art/ai.webp" alt="Polished sphere inside orbiting steel rings and glass" width="1920" height="1080" loading="lazy" decoding="async"></div>
+<section class="xspec" id="specs">
+<div class="w">
 <h2>Tech specs.</h2>
-<dl><dt>Models</dt><dd>Large, Medium, Small, Vision</dd><dt>Context window</dt><dd>Up to 128K tokens</dd><dt>Price</dt><dd>$0</dd><dt>Data retention</dt><dd>None</dd><dt>Training on customer data</dt><dd>Never</dd><dt>Platforms</dt><dd>Web, desktop, API</dd></dl>
+<div class="xsg"><h3>Models</h3><dl><div><dt>DORK AI Large</dt><dd>128K context, 0.4 s response</dd></div><div><dt>DORK AI Medium</dt><dd>64K context, 0.3 s response</dd></div><div><dt>DORK AI Small</dt><dd>32K context, 0.1 s response</dd></div><div><dt>DORK AI Vision</dt><dd>128K context, 0.5 s response</dd></div></dl></div>
+<div class="xsg"><h3>Input and output</h3><dl><div><dt>Input</dt><dd>Text, documents, charts, images</dd></div><div><dt>Output</dt><dd>Text, tables, structured data</dd></div><div><dt>Context window</dt><dd>Up to 128K tokens</dd></div><div><dt>Sources per answer</dt><dd>0</dd></div></dl></div>
+<div class="xsg"><h3>API</h3><dl><div><dt>Endpoints</dt><dd>1</dd></div><div><dt>Libraries</dt><dd>Python, JavaScript</dd></div><div><dt>Response format</dt><dd>JSON</dd></div><div><dt>Rate limit</dt><dd>None</dd></div></dl></div>
+<div class="xsg"><h3>Privacy</h3><dl><div><dt>Data retention</dt><dd>None</dd></div><div><dt>Training on customer data</dt><dd>Never</dd></div><div><dt>Prompts stored</dt><dd>0</dd></div><div><dt>Human review</dt><dd>None</dd></div></dl></div>
+<div class="xsg"><h3>Energy</h3><dl><div><dt>Training runs</dt><dd>0</dd></div><div><dt>Data centers</dt><dd>0</dd></div><div><dt>Energy per response</dt><dd>0 Wh</dd></div><div><dt>Water use</dt><dd>0 L</dd></div></dl></div>
+<div class="xsg"><h3>Platforms</h3><dl><div><dt>Apps</dt><dd>Web, desktop</dd></div><div><dt>Developer access</dt><dd>API</dd></div><div><dt>Appearance</dt><dd>Dark</dd></div><div><dt>Languages</dt><dd>English</dd></div></dl></div>
+<div class="xsg"><h3>Price and availability</h3><dl><div><dt>Input tokens</dt><dd>$0</dd></div><div><dt>Output tokens</dt><dd>$0</dd></div><div><dt>Minimum spend</dt><dd>$0</dd></div><div><dt>Availability</dt><dd>Now</dd></div></dl></div>
 </div>
 </section>
 

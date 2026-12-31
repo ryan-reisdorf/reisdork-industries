@@ -1,9 +1,10 @@
 """Generate DORK product pages (except one.html and spatial.html).
 Run from repo root: python3 tools/build.py"""
 import shell
-def page(slug,name,tag,mock,feats,specs,head2,sub2):
+from products_deep import DEMOS, specs
+def page(slug,name,tag,mock,feats,head2,sub2):
     fe=''.join(f'<div class="rv"><big>{a}</big><h3>{b}</h3><p>{c}</p></div>' for a,b,c in feats)
-    sp=''.join(f'<dt>{a}</dt><dd>{b}</dd>' for a,b in specs)
+    first,second=DEMOS[slug]
     shell.page(slug,name,tag,f'''<section class="ph1">
 <h1 class="in">{name}.</h1>
 <p class="in d1">{tag}</p>
@@ -18,14 +19,11 @@ def page(slug,name,tag,mock,feats,specs,head2,sub2):
 <p>{sub2}</p>
 </section>
 
+{first}
 <div class="feat">{fe}</div>
 
-<section class="spec" id="specs">
-<div class="w rv">
-<h2>Tech specs.</h2>
-<dl>{sp}</dl>
-</div>
-</section>
+{second}
+{specs(slug)}
 
 {shell.extras(slug)}''',css=('products',),before=shell.bar(slug,name)+'\n\n')
 
@@ -47,7 +45,6 @@ ai=f'''<div class="m ai" role="img" aria-label="DORK AI interface">
 </div>'''
 page('ai','DORK AI','Intelligence, responsibly scaled.',ai,
  [('0','Prompts stored.','Your conversations stay yours.'),('0','Training runs on your data.','Off by default. Off for good.'),('$0','Per token.','Every model. Every tier.')],
- [('Models','Large, Medium, Small, Vision'),('Context window','Up to 128K tokens'),('Price','$0'),('Data retention','None'),('Training on customer data','Never'),('Platforms','Web, desktop, API')],
  'Ask anything.','Answers grounded in your workspace.')
 # ---------- DORK Cloud ----------
 doc='<div class="doc"><i></i><span>Q1-plan.pdf</span></div>'
@@ -64,7 +61,6 @@ cl=f'''<div class="m cl2" role="img" aria-label="DORK Cloud interface">
 </div>'''
 page('cloud','DORK Cloud','Enterprise-grade storage, reimagined.',cl,
  [('0&nbsp;B','Customer data stored.','The most secure data is no data.'),('2&nbsp;TB','Capacity.','Plenty of room.'),('100%','Encrypted.','At rest and in transit.')],
- [('Capacity','2 TB'),('Encryption','AES-256, end to end'),('Price','$0'),('Data stored','0 B'),('Redundancy','Multi-region'),('Platforms','Web, desktop, mobile')],
  'Drag. Drop. Done.','Uploads that just work.')
 # ---------- DORK Feed ----------
 po=lambda n,t,c:f'<div class="po"><div class="pw"><i></i><div>{n}<small>{t}</small></div></div><div class="im"></div><div class="ac"><span>Like</span><span>Reply</span><span>Share</span></div><p>{c}</p></div>'
@@ -84,7 +80,6 @@ fd=f'''<div class="m fd2" role="img" aria-label="DORK Feed app on a phone">
 </div>'''
 page('feed','DORK Feed','A calmer way to stay informed.',fd,
  [('0','Recommended posts.','Only the people you follow.'),('15&nbsp;min','Daily limit.','On by default.'),('1','End of the feed.','Every day.')],
- [('Feed order','Chronological'),('Infinite scroll','Off'),('Price','$0'),('Ads','None'),('Data collected','None'),('Platforms','Web, mobile')],
  'A feed that ends.','Catch up, then get on with your day.')
 # ---------- DORK Premium ----------
 pr=f'''<div class="m pr2" role="img" aria-label="DORK Premium checkout">
@@ -100,6 +95,5 @@ pr=f'''<div class="m pr2" role="img" aria-label="DORK Premium checkout">
 </div>'''
 page('premium','DORK Premium','The complete experience.',pr,
  [('$0','Per month.','Every feature included.'),('5','Products included.','One membership.'),('0','Upsells.','You already have everything.')],
- [('Includes','DORK One, AI, Cloud, Feed, Spatial'),('Price','$0 per month'),('Contract','None'),('Payment method','Not required'),('Support','Priority'),('Cancellation','Anytime')],
  'Everything. Included.','One membership for the entire DORK lineup.')
 # DORK Spatial is built by tools/build_spatial.py
