@@ -74,7 +74,8 @@ def head(slug, title, desc, css=(), base=False):
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/touch-icon.png">
-{links}</head>'''
+{links}<script src="motion.js" defer></script>
+</head>'''
 
 
 def _a(href, text, slug):
