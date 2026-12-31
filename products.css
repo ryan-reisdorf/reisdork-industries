@@ -559,7 +559,7 @@
 /* Product render */
 .x-render{margin:12px 12px 0;border-radius:28px;overflow:hidden}
 .x-render img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:92vh;object-fit:cover}
-@media(max-width:600px){.x-render img{aspect-ratio:4/5}}
+@media(max-width:600px){.x-render img{aspect-ratio:4/3}}
 
 /* Tech specs */
 .xspec{padding:128px 0 96px}
