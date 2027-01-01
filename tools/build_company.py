@@ -44,11 +44,11 @@ THUMBS = {
 }
 
 
-def quarterly(title, kind, label):
-    """One quarterly chart for FY 2026. Every value is $0, so marks sit on the baseline."""
-    cols = ''.join(f'<div><i></i><span>Q{q} 2026<b>$0</b></span><small>Q{q}</small></div>' for q in range(1, 5))
-    return (f'<figure class="fig rv"><figcaption><h3>{title}</h3><p>US dollars, by quarter</p></figcaption><p class="fig-v">$0<small>FY 2026</small></p>\n'
-            f'<div class="fig-plot fig-{kind}" role="img" aria-label="{label}"><div class="fig-ax"><span>$2M</span><span>$1M</span><span>$0</span></div><div class="fig-qs">{cols}</div></div></figure>\n')
+def quarterly(title, kind, label, unit='US dollars', zero='$0', ticks=('$2M', '$1M')):
+    """One quarterly chart for FY 2026. Every value is zero, so marks sit on the baseline."""
+    cols = ''.join(f'<div><i></i><span>Q{q} 2026<b>{zero}</b></span><small>Q{q}</small></div>' for q in range(1, 5))
+    return (f'<figure class="fig rv"><figcaption><h3>{title}</h3><p>{unit}, by quarter</p></figcaption><p class="fig-v">{zero}<small>FY 2026</small></p>\n'
+            f'<div class="fig-plot fig-{kind}" role="img" aria-label="{label}"><div class="fig-ax"><span>{ticks[0]}</span><span>{ticks[1]}</span><span>{zero}</span></div><div class="fig-qs">{cols}</div></div></figure>\n')
 
 
 # ---------- Newsroom ----------
@@ -124,6 +124,26 @@ def build():
     shell.page('impact', 'Impact', 'A lighter footprint, by design.',
         hero('Impact.', 'A lighter footprint, by design.')
         + cards([('0', 'Units manufactured.', 'Fiscal year 2026.'), ('0', 'Shipments.', 'Across all regions.'), ('0', 'Stores.', 'No retail footprint.')])
+        + '<section class="perf" id="progress">\n<div class="w">\n<h2>Progress.</h2>\n<div class="perf-g">\n'
+        + quarterly('Units manufactured', 'bars', 'Bar chart. 0 units were manufactured in each quarter of fiscal year 2026.', 'Units', '0', ('2M', '1M'))
+        + quarterly('Shipments', 'line', 'Line chart. There were 0 shipments in each quarter of fiscal year 2026.', 'Packages', '0', ('2M', '1M'))
+        + '</div>\n</div>\n</section>\n'
+        + '''<section class="spec" id="scorecard">
+<div class="w rv">
+<h2>Scorecard.</h2>
+<div class="tb-x" role="region" aria-label="Impact scorecard" tabindex="0"><table class="cmp-t num">
+<thead><tr><th scope="col">Measure</th><th scope="col">FY 2026</th><th scope="col">FY 2027 target</th></tr></thead>
+<tbody>
+<tr><th scope="row">Units manufactured</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">Shipments</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">Retail stores</th><td>0</td><td>0</td></tr>
+<tr><th scope="row">Pay bands</th><td>1</td><td>1</td></tr>
+<tr><th scope="row">Roles open to all applicants</th><td>100%</td><td>100%</td></tr>
+<tr><th scope="row">Cookies and trackers on this site</th><td>0</td><td>0</td></tr>
+</tbody></table></div>
+</div>
+</section>
+'''
         + tiles('People.', [('One pay band', 'The same base compensation at every level.'), ('Self-selected titles', 'Every role is open to every applicant.'), ('Flexible schedules', 'Set by each team member.'), ('Rest', 'Time off is not capped.')])
         + tiles('Society.', [('Attention', 'No engagement targets.'), ('Data', 'No advertising profiles.'), ('Price', '$0 across the lineup.'), ('Growth', 'Sufficiency over scale.')]))
 
