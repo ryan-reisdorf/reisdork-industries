@@ -107,7 +107,7 @@ def foot(slug):
 <div class="fn"><p>Features, specifications and availability are subject to change and may vary by region.</p><p>This site does not use cookies or analytics.</p></div>
 <div class="fd">
 {cols}</div>
-<div class="fl"><span>Copyright &copy; 2026 Reisdork Industries. All rights reserved.</span><span>United States</span></div>
+<div class="fl"><span>Copyright &copy; 2027 Reisdork Industries. All rights reserved.</span><span>United States</span></div>
 </div>
 </footer>'''
 
