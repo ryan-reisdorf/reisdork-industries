@@ -51,6 +51,12 @@ def quarterly(title, kind, label, unit='US dollars', zero='$0', ticks=('$2M', '$
             f'<div class="fig-plot fig-{kind}" role="img" aria-label="{label}"><div class="fig-ax"><span>{ticks[0]}</span><span>{ticks[1]}</span><span>{zero}</span></div><div class="fig-qs">{cols}</div></div></figure>\n')
 
 
+def picker():
+    """Support entry point: one tile per product, linked to that product's FAQ."""
+    li = ''.join(f'<li><a href="{s}.html{"" if s == "spatial" else "#faq"}">{THUMBS[s]}<span>{n}</span></a></li>\n' for s, n, _ in shell.PRODUCTS)
+    return f'<section class="pick" id="choose">\n<div class="w">\n<h2>Choose a product.</h2>\n<ul>\n{li}</ul>\n</div>\n</section>\n'
+
+
 # ---------- Newsroom ----------
 NEWS = [
     ('spatial-design', '2026-12-22', 'December 22, 2026', 'Product', shell.alien('A new design for DORK Spatial.'),
@@ -149,15 +155,20 @@ def build():
 
     shell.page('support', 'Support', 'How can we help?',
         hero('Support.', 'How can we help?')
-        + '<nav class="tabs" aria-label="Topics"><a href="#products">Products</a><a href="#billing">Billing</a><a href="#careers">Careers</a><a href="#contact">Contact</a></nav>\n'
+        + '<nav class="tabs" aria-label="Topics"><a href="#products">Products</a><a href="#billing">Billing</a><a href="#privacy">Privacy</a><a href="#careers">Careers</a><a href="#status">Status</a><a href="#contact">Contact</a></nav>\n'
+        + picker()
         + shell.faq([('Which product is right for me?', 'See the full lineup on the <a href="compare.html">comparison page</a>.'),
                      ('Is an account required?', 'No account is required to use this site.'),
                      ('Where are the tech specs?', 'On every product page, under Specs.')], 'Products.', 'products')
         + shell.faq([('What do DORK products cost?', '$0.'),
                      ('Which payment methods are accepted?', 'No payment method is required.'),
                      ('How do refunds work?', 'All charges are $0.00. No refund is required.')], 'Billing.', 'billing')
+        + shell.faq([('Is my activity tracked?', 'This site uses no cookies or analytics.'),
+                     ('How do I access or delete my information?', 'Select Privacy on the <a href="#contact">contact form</a>.'),
+                     ('Where is the full policy?', 'In the <a href="privacy.html">Privacy Policy</a>.')], 'Privacy.', 'privacy')
         + shell.faq([('How do I apply?', 'Submit the form on the <a href="careers.html#apply">careers page</a>.'),
                      ('Which titles are available?', 'All titles, at all levels.')], 'Careers.', 'careers')
+        + table('System status.', [(n, '<span class="ok">Operational</span>') for _, n, _ in shell.PRODUCTS], 'status')
         + f'''<section class="cf" id="contact">
 <div class="w">
 <h2>Contact us.</h2>
